@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>深海与太空：Boss大冒险</title>
+<link rel="icon" href="data:,">
+<title>深海与太空：Boss大冒险 · 原创设计师朱岩瞳</title>
 <style>
   :root {
     --bg-dark: #071326;
@@ -35,15 +36,30 @@
     touch-action: manipulation;
   }
 
-  /* 全局主容器 */
+  /* 全局主容器（兼容微信旧版 X5 内核，不依赖 dvh） */
   #app {
     position: relative;
     width: 100%;
-    height: 100dvh;
+    height: 100%;
+    height: 100vh;
+    height: var(--app-h, 100vh);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     background: radial-gradient(circle at 50% 25%, #123462 0%, #071326 75%);
+  }
+
+  /* 微信直接打开本地 .html 文件被禁用 JS 时的友好提示（JS 正常运行时会立刻自动隐藏） */
+  #jsFallbackTip {
+    background: #d32f2f;
+    color: #fff;
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+    z-index: 9999;
+    flex-shrink: 0;
   }
 
   /* 竖屏友好提示条（不锁死，可关闭） */
@@ -549,9 +565,26 @@
     opacity: 0.56;
     filter: grayscale(0.4);
   }
+  .plant-card.buzz-card {
+    border-color: rgba(156, 255, 120, 0.72);
+    background: linear-gradient(180deg, #4b2a88 0%, #1c5e3a 100%);
+  }
+  .plant-card.buzz-card.selected {
+    border-color: #ffe066;
+    background: linear-gradient(180deg, #6938bd 0%, #24804e 100%);
+  }
   .card-emoji {
     font-size: 20px;
     line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+  }
+  .card-emoji svg {
+    width: 26px;
+    height: 22px;
+    display: block;
   }
   .card-name {
     font-size: 10px;
@@ -642,13 +675,12 @@
     border: 2px solid #0e5a2b;
   }
 
-  /* ==================== 独立顶层弹窗（严格防穿透） ==================== */
+  /* ==================== 独立顶层弹窗（严格防穿透，移除高耗能 blur） ==================== */
   .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(3, 10, 24, 0.78);
-    backdrop-filter: blur(5px);
+    background: rgba(3, 10, 24, 0.86);
     display: none;
     align-items: center;
     justify-content: center;
@@ -659,7 +691,7 @@
   }
   .modal-card {
     width: min(740px, 100%);
-    max-height: calc(100dvh - 20px);
+    max-height: calc(var(--app-h, 100vh) - 20px);
     background: linear-gradient(165deg, #102a56 0%, #0a1834 100%);
     border: 2px solid rgba(110, 212, 255, 0.55);
     border-radius: 22px;
@@ -784,7 +816,7 @@
     .boss-card { padding: 10px 12px; }
     .boss-preview-canvas { width: 88px; height: 88px; }
     .modal-backdrop { padding: 8px; }
-    .modal-card { max-height: calc(100dvh - 16px); border-radius: 16px; }
+    .modal-card { max-height: calc(var(--app-h, 100vh) - 16px); border-radius: 16px; }
     .modal-head { padding: 6px 12px; }
     .modal-head h3 { font-size: 15px; }
     .modal-body { padding: 8px 12px; }
@@ -815,6 +847,8 @@
 </head>
 <body>
 <div id="app">
+  <!-- 若微信直接点开本地 .html 附件导致 JS 未运行，给出清晰指引；正常环境启动即隐藏 -->
+  <div id="jsFallbackTip">⚠️ 当前预览模式未启用游戏脚本：请点右上角「···」选择「在浏览器打开」，或通过网页链接打开即可畅玩！</div>
   <!-- 竖屏温和提示 -->
   <div id="rotateBanner" class="active">
     <span>📱 横屏玩画面更大更爽哦！（竖屏也能直接玩）</span>
@@ -826,7 +860,7 @@
     <div class="menu-header">
       <div class="title-wrap">
         <h1>🌊 深海与太空：Boss大冒险 🚀</h1>
-        <div class="title-sub">✨ 原创概念手绘还原版 · 专为 9 岁小指挥官打造</div>
+        <div class="title-sub">✨ 原创设计师：朱岩瞳 · 巴斯光年参战特别版</div>
       </div>
       <div class="menu-tools">
         <div class="diff-switch" role="group" aria-label="难度选择">
@@ -890,7 +924,7 @@
       </div>
     </div>
 
-    <div class="menu-tip">💡 玩法口诀：先种「向日葵」攒阳光 → 种「机枪豌豆/激光豆」狂打 Boss → 拿到发光「能量豆」放超级大招！</div>
+    <div class="menu-tip">💡 玩法口诀：先种「双子葵」攒阳光 → 召唤「巴斯光年 / 飞翼巴斯」狂打 Boss → 拿到发光「能量豆」放超级大招！</div>
   </section>
 
   <!-- ==================== 战斗主界面 ==================== -->
@@ -949,7 +983,7 @@
   <div class="modal-backdrop" id="codexModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>📖 小天才设计师 · Boss 技能图鉴</h3>
+        <h3>📖 原创设计师：朱岩瞳 · Boss 技能图鉴</h3>
         <button type="button" class="btn btn-ghost" id="closeCodexBtn">✖ 关闭</button>
       </div>
       <div class="modal-body">
@@ -1011,6 +1045,23 @@
   'use strict';
 
   /* =========================================================
+     0. 微信 WebView 适配初始化（隐藏降级提示 + 动态视口高度）
+     ========================================================= */
+  const jsTip = document.getElementById('jsFallbackTip');
+  if (jsTip) jsTip.style.display = 'none';
+
+  function syncViewportHeight() {
+    const h = window.innerHeight || document.documentElement.clientHeight || 600;
+    document.documentElement.style.setProperty('--app-h', h + 'px');
+  }
+  syncViewportHeight();
+  window.addEventListener('resize', syncViewportHeight);
+  window.addEventListener('orientationchange', () => {
+    setTimeout(syncViewportHeight, 120);
+    setTimeout(syncViewportHeight, 360);
+  });
+
+  /* =========================================================
      1. 核心常量与植物/图鉴配置
      ========================================================= */
   const LOGIC_W = 1000;
@@ -1023,12 +1074,15 @@
   const CELL_H = 92;
   const BOSS_ZONE_X = GRID_X + COLS * CELL_W; // 680
 
+  const BUZZ_SVG = '<svg viewBox="0 0 36 30" aria-hidden="true"><circle cx="18" cy="11" r="9.5" fill="rgba(165,240,255,0.45)" stroke="#d7f7ff" stroke-width="1.6"/><circle cx="18" cy="12" r="6.8" fill="#7e3ff2"/><circle cx="18" cy="12.8" r="5" fill="#ffd9b3"/><circle cx="16.2" cy="12" r="1.1" fill="#182436"/><circle cx="19.8" cy="12" r="1.1" fill="#182436"/><path d="M15.8 14.8 Q18 16.4 20.2 14.8" fill="none" stroke="#182436" stroke-width="1.2" stroke-linecap="round"/><rect x="9" y="19" width="18" height="9.5" rx="4" fill="#f4f8ff" stroke="#182436" stroke-width="1.4"/><rect x="11" y="20" width="14" height="5.5" rx="2" fill="#76ff03"/><circle cx="14" cy="22.8" r="1.1" fill="#ff3b30"/><circle cx="17" cy="22.8" r="1.1" fill="#29b6f6"/><circle cx="22.2" cy="22.8" r="1.5" fill="#ff3b30"/></svg>';
+  const BUZZ_WING_SVG = '<svg viewBox="0 0 40 30" aria-hidden="true"><polygon points="10,18 1,9 3,15 1,22 10,24" fill="#f4f8ff" stroke="#7e3ff2" stroke-width="1.4"/><polygon points="30,18 39,9 37,15 39,22 30,24" fill="#f4f8ff" stroke="#7e3ff2" stroke-width="1.4"/><line x1="3" y1="13" x2="8" y2="17" stroke="#ff3b30" stroke-width="2"/><line x1="37" y1="13" x2="32" y2="17" stroke="#ff3b30" stroke-width="2"/><circle cx="20" cy="11" r="9.2" fill="rgba(165,240,255,0.45)" stroke="#d7f7ff" stroke-width="1.6"/><circle cx="20" cy="12" r="6.5" fill="#7e3ff2"/><circle cx="20" cy="12.8" r="4.8" fill="#ffd9b3"/><circle cx="18.3" cy="12" r="1.1" fill="#182436"/><circle cx="21.7" cy="12" r="1.1" fill="#182436"/><rect x="11" y="19" width="18" height="9.5" rx="4" fill="#f4f8ff" stroke="#182436" stroke-width="1.4"/><rect x="13" y="20" width="14" height="5.5" rx="2" fill="#76ff03"/><circle cx="23.5" cy="22.8" r="1.5" fill="#ff3b30"/></svg>';
+
   const PLANT_DEFS = [
     { id: 'sunflower', name: '双子葵', emoji: '🌻', cost: 50,  cd: 5.0,  hp: 160, color: '#ffd54f', desc: '产出双倍大阳光' },
-    { id: 'gatling',   name: '机枪豆', emoji: '🟢', cost: 125, cd: 4.5,  hp: 180, color: '#66bb6a', desc: '4连发高速豌豆打Boss主力' },
+    { id: 'gatling',   name: '巴斯光年', emoji: BUZZ_SVG, isBuzz: true, cost: 125, cd: 4.5,  hp: 200, color: '#76ff03', desc: '巴斯光年4连发腕部脉冲激光' },
     { id: 'wallnut',   name: '钢坚果', emoji: '🛡️', cost: 50,  cd: 7.5,  hp: 1500, color: '#d7a86e', desc: '超硬盾牌挡僵尸' },
     { id: 'snowpea',   name: '寒冰豆', emoji: '❄️', cost: 150, cd: 5.5,  hp: 180, color: '#4fc3f7', desc: '减速僵尸，专克冰道加速' },
-    { id: 'laser',     name: '激光豆', emoji: '⚡', cost: 175, cd: 6.5,  hp: 180, color: '#40e0ff', desc: '整行穿透同时打僵尸和Boss' },
+    { id: 'laser',     name: '飞翼巴斯', emoji: BUZZ_WING_SVG, isBuzz: true, cost: 175, cd: 6.5,  hp: 200, color: '#76ff03', desc: '展翼巴斯光年整行穿透激光' },
     { id: 'jalapeno',  name: '火辣椒', emoji: '🔥', cost: 150, cd: 11.0, hp: 300, color: '#ff5252', desc: '整行烈火清怪+炸Boss 2500血' },
   ];
 
@@ -1058,59 +1112,67 @@
     constructor() {
       this.ctx = null;
       this.muted = false;
+      // 兼容微信内置浏览器音频解锁事件
+      document.addEventListener('WeixinJSBridgeReady', () => this.unlock(), false);
     }
     unlock() {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) this.ctx = new AC();
-      }
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
-      }
+      try {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      } catch (e) {}
     }
     tone(freq, endFreq, dur, type = 'sine', vol = 0.12, delay = 0) {
       if (this.muted) return;
-      this.unlock();
-      if (!this.ctx) return;
-      const now = this.ctx.currentTime + delay;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, now);
-      if (endFreq !== freq) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
-      }
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-      osc.connect(gain);
-      gain.connect(this.ctx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
+      try {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== freq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + dur);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (e) {}
     }
     noise(dur = 0.25, vol = 0.14) {
       if (this.muted) return;
-      this.unlock();
-      if (!this.ctx) return;
-      const sampleRate = this.ctx.sampleRate;
-      const len = Math.floor(sampleRate * dur);
-      const buf = this.ctx.createBuffer(1, len, sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      }
-      const src = this.ctx.createBufferSource();
-      src.buffer = buf;
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 650;
-      const gain = this.ctx.createGain();
-      gain.gain.setValueAtTime(vol, this.ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.ctx.destination);
-      src.start();
+      try {
+        this.unlock();
+        if (!this.ctx) return;
+        const sampleRate = this.ctx.sampleRate;
+        const len = Math.floor(sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start();
+      } catch (e) {}
     }
     shoot()     { this.tone(620, 340, 0.07, 'triangle', 0.05); }
     laser()     { this.tone(920, 260, 0.14, 'sawtooth', 0.06); }
@@ -1242,6 +1304,7 @@
       ctx.fillRect(12, -8, 20, 6);
       ctx.restore();
     }
+
 
     // 2) 两根斜向上触角 + 橙色圆球
     ctx.strokeStyle = '#1a2740';
@@ -1787,10 +1850,12 @@
       this.skySunTimer = 4;
       this.zombieWaveTimer = 8;
       this.pfDropTimer = 26;
+      this.hudSyncAccum = 0;
+      this.cardUiAccum = 0;
 
       this.bindInputs();
       this.renderCardStrip();
-      this.renderPreviews();
+      this.renderPreviewsOnce();
       this.loop = this.loop.bind(this);
       requestAnimationFrame(this.loop);
     }
@@ -2004,7 +2069,8 @@
         this.showBanner('🛡️ 钢铁坚果套上黄金无敌盔甲！可挡秒杀！', 2.2);
       } else if (plant.id === 'gatling') {
         plant.pfTimer = 3.0;
-        this.showBanner('🟢 机枪豌豆开启超级加特林扫射！', 2.0);
+        this.addFloatText(pos.x, pos.y - 36, '🚀 飞向宇宙，浩瀚无垠！', '#a6ff4d', 17);
+        this.showBanner('🚀 巴斯光年展开飞翼！飞向宇宙，浩瀚无垠！', 2.4);
       } else if (plant.id === 'snowpea') {
         this.showBanner('❄️ 寒冰射手释放全场极寒风暴！', 2.0);
         this.zombies.forEach(z => { z.slowTimer = 8; z.hp -= 240; });
@@ -2013,15 +2079,16 @@
           this.spawnParticles(GRID_X + Math.random() * 680, GRID_Y + Math.random() * 440, '#80d8ff', 2, 100);
         }
       } else if (plant.id === 'laser') {
-        this.showBanner('⚡ 激光豆发射毁灭级贯穿光柱！', 2.0);
+        this.addFloatText(pos.x, pos.y - 36, '⚡ 飞向宇宙，浩瀚无垠！', '#76ff03', 17);
+        this.showBanner('⚡ 飞翼巴斯释放超能星际激光柱！', 2.3);
         this.beams.push({
           type: 'megaLaser',
-          x1: pos.x + 20,
-          y1: pos.y,
+          x1: pos.x + 24,
+          y1: pos.y - 2,
           x2: this.boss.x + 30,
-          y2: pos.y,
-          life: 0.75,
-          maxLife: 0.75
+          y2: pos.y - 2,
+          life: 0.78,
+          maxLife: 0.78
         });
         this.zombies.forEach(z => { if (z.row === plant.row) z.hp -= 1200; });
         this.damageBoss(2800, this.boss.x - 20, pos.y, true);
@@ -2401,7 +2468,7 @@
         }
       }
 
-      // 卡片冷却
+      // 卡片冷却（节流更新 DOM，避免微信 WebView 60fps 回流卡顿）
       let cdChanged = false;
       PLANT_DEFS.forEach(p => {
         if (this.cardCooldowns[p.id] > 0) {
@@ -2409,7 +2476,11 @@
           cdChanged = true;
         }
       });
-      if (cdChanged) this.updateCardUI();
+      this.cardUiAccum += dt;
+      if (cdChanged && this.cardUiAccum >= 0.12) {
+        this.cardUiAccum = 0;
+        this.updateCardUI();
+      }
 
       // 天降阳光
       this.skySunTimer -= dt;
@@ -2722,7 +2793,12 @@
         if (ft.life <= 0) this.floatTexts.splice(i, 1);
       }
 
-      this.updateHud();
+      // HUD 节流刷新（每 0.12s 同步一次 DOM，避免微信 X5 掉帧卡死）
+      this.hudSyncAccum += dt;
+      if (this.hudSyncAccum >= 0.12) {
+        this.hudSyncAccum = 0;
+        this.updateHud();
+      }
     }
 
     updateHazards(dt) {
@@ -3075,13 +3151,16 @@
       this.bullets.forEach(b => {
         ctx.save();
         if (b.type === 'firePea') {
-          ctx.fillStyle = '#ff6d00';
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, 10, 0, Math.PI * 2);
+          // 巴斯光年大招：超能红绿双色脉冲激光弹
+          ctx.fillStyle = '#ff2a55';
+          roundRectPath(ctx, b.x - 14, b.y - 6, 26, 12, 6);
           ctx.fill();
-          ctx.fillStyle = '#ffea00';
+          ctx.fillStyle = '#a6ff4d';
+          roundRectPath(ctx, b.x - 9, b.y - 3, 18, 6, 3);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
           ctx.beginPath();
-          ctx.arc(b.x + 2, b.y, 5, 0, Math.PI * 2);
+          ctx.arc(b.x + 8, b.y, 3.2, 0, Math.PI * 2);
           ctx.fill();
         } else if (b.type === 'ice') {
           ctx.fillStyle = '#40e0ff';
@@ -3093,13 +3172,16 @@
           ctx.arc(b.x - 2, b.y - 2, 3, 0, Math.PI * 2);
           ctx.fill();
         } else {
+          // 巴斯光年普通腕部脉冲激光弹（亮绿+白心）
           ctx.fillStyle = '#76ff03';
           ctx.strokeStyle = '#1b5e20';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, 8, 0, Math.PI * 2);
+          ctx.lineWidth = 1.8;
+          roundRectPath(ctx, b.x - 11, b.y - 4.5, 22, 9, 4.5);
           ctx.fill();
           ctx.stroke();
+          ctx.fillStyle = '#f4ffe6';
+          roundRectPath(ctx, b.x - 6, b.y - 2, 13, 4, 2);
+          ctx.fill();
         }
         ctx.restore();
       });
@@ -3116,11 +3198,15 @@
           ctx.lineWidth = 18 * a;
           ctx.stroke();
         } else if (bm.type === 'megaLaser') {
-          ctx.strokeStyle = `rgba(64, 224, 255, ${a * 0.85})`;
-          ctx.lineWidth = 34 * a;
+          // 飞翼巴斯超级星际激光柱（红绿能量外晕 + 亮白核心）
+          ctx.strokeStyle = `rgba(118, 255, 3, ${a * 0.88})`;
+          ctx.lineWidth = 36 * a;
           ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
+          ctx.strokeStyle = `rgba(255, 45, 85, ${a * 0.85})`;
+          ctx.lineWidth = 20 * a;
+          ctx.stroke();
           ctx.strokeStyle = `rgba(255, 255, 255, ${a})`;
-          ctx.lineWidth = 12 * a;
+          ctx.lineWidth = 8 * a;
           ctx.stroke();
         } else if (bm.type === 'purpleLaser' || bm.type === 'spiralBeam') {
           ctx.strokeStyle = `rgba(213, 0, 249, ${a * 0.92})`;
@@ -3130,9 +3216,13 @@
           ctx.lineWidth = 5 * a;
           ctx.stroke();
         } else {
-          ctx.strokeStyle = `rgba(64, 224, 255, ${a})`;
-          ctx.lineWidth = 8;
+          // 飞翼巴斯穿透宇宙激光（经典腕部红绿光束）
+          ctx.strokeStyle = `rgba(118, 255, 3, ${a * 0.9})`;
+          ctx.lineWidth = 10;
           ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
+          ctx.strokeStyle = `rgba(255, 59, 48, ${a})`;
+          ctx.lineWidth = 4;
+          ctx.stroke();
         }
         ctx.restore();
       });
@@ -3147,13 +3237,15 @@
         const pulse = 1 + Math.sin(this.time * 7) * 0.08;
         ctx.scale(pulse, pulse);
         if (s.isPlantFood) {
+          // 用轻量半透明外环代替 shadowBlur，避免微信 X5 软渲染卡顿
+          ctx.fillStyle = 'rgba(105, 255, 148, 0.36)';
+          ctx.beginPath();
+          ctx.arc(0, 0, 27, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = '#00e676';
-          ctx.shadowColor = '#69ff94';
-          ctx.shadowBlur = 14;
           ctx.beginPath();
           ctx.arc(0, 0, 21, 0, Math.PI * 2);
           ctx.fill();
-          ctx.shadowBlur = 0;
           ctx.font = '22px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -3249,15 +3341,8 @@
           ctx.fillRect(dx - 4, -7, 3, 3); ctx.fillRect(dx + 2, -7, 3, 3);
         });
       } else if (p.id === 'gatling') {
-        ctx.fillStyle = '#43a047';
-        ctx.beginPath(); ctx.arc(-4, -2, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        // 头盔 + 机枪炮口
-        ctx.fillStyle = '#2e7d32';
-        ctx.beginPath(); ctx.arc(-4, -8, 19, Math.PI, 0); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#76ff03';
-        roundRectPath(ctx, 10, -10, 18, 16, 4); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#111';
-        ctx.beginPath(); ctx.arc(2, -6, 3.2, 0, Math.PI * 2); ctx.fill();
+        // 巴斯光年（经典白绿紫宇航服，大招时帅气展开太空飞翼！）
+        this.drawBuzzLightyear(ctx, p.pfTimer > 0, p.pfTimer > 0, false);
       } else if (p.id === 'wallnut') {
         ctx.fillStyle = p.goldArmor > 0 ? '#ffd54f' : '#c68b59';
         ctx.beginPath(); ctx.ellipse(0, 0, 24, 28, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -3273,10 +3358,8 @@
         ctx.fillStyle = '#01579b';
         ctx.beginPath(); ctx.arc(3, -6, 3.2, 0, Math.PI * 2); ctx.fill();
       } else if (p.id === 'laser') {
-        ctx.fillStyle = '#26c6da';
-        roundRectPath(ctx, -20, -24, 38, 46, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ffea00';
-        ctx.beginPath(); ctx.arc(6, -6, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // 飞翼巴斯（常驻展开红白紫条纹太空飞翼 + 超级激光臂炮！）
+        this.drawBuzzLightyear(ctx, true, true, true);
       }
 
       // 血条（受伤时或坚果显示）
@@ -3287,6 +3370,164 @@
         ctx.fillStyle = p.goldArmor > 0 ? '#ffd54f' : (ratio > 0.4 ? '#52e57b' : '#ff5252');
         ctx.fillRect(-23, 27, 46 * ratio, 4);
       }
+
+      ctx.restore();
+    }
+
+    /**
+     * 精细卡通手绘：巴斯光年（经典白绿紫宇航服、透明圆头盔、太空飞翼、腕部激光臂）
+     */
+    drawBuzzLightyear(ctx, wingsOpen, glowingJet, isWingMaster) {
+      ctx.save();
+      ctx.strokeStyle = '#182436';
+      ctx.lineWidth = 2.2;
+
+      // 1) 背后紫色喷气背包 + 可展开红白紫条纹太空飞翼
+      if (wingsOpen) {
+        const wingFlap = Math.sin(this.time * 8) * 2.5;
+        // 上翼
+        ctx.fillStyle = '#f4f8ff';
+        ctx.beginPath();
+        ctx.moveTo(-10, -4);
+        ctx.lineTo(-34, -30 + wingFlap);
+        ctx.lineTo(-22, -32 + wingFlap);
+        ctx.lineTo(-2, -8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // 上翼紫红条纹与绿灯
+        ctx.strokeStyle = '#ff3b30';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-27, -23 + wingFlap); ctx.lineTo(-19, -24 + wingFlap); ctx.stroke();
+        ctx.fillStyle = '#7e3ff2';
+        ctx.beginPath(); ctx.arc(-28, -28 + wingFlap, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#76ff03';
+        ctx.beginPath(); ctx.arc(-32, -29 + wingFlap, 2.5, 0, Math.PI * 2); ctx.fill();
+
+        // 下翼
+        ctx.strokeStyle = '#182436';
+        ctx.lineWidth = 2.2;
+        ctx.fillStyle = '#f4f8ff';
+        ctx.beginPath();
+        ctx.moveTo(-10, 8);
+        ctx.lineTo(-34, 24 - wingFlap);
+        ctx.lineTo(-22, 26 - wingFlap);
+        ctx.lineTo(-2, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#ff3b30';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-27, 18 - wingFlap); ctx.lineTo(-19, 19 - wingFlap); ctx.stroke();
+        ctx.fillStyle = '#ff3b30';
+        ctx.beginPath(); ctx.arc(-32, 23 - wingFlap, 2.5, 0, Math.PI * 2); ctx.fill();
+
+        // 离子喷气尾焰
+        if (glowingJet) {
+          ctx.fillStyle = 'rgba(64, 224, 255, 0.85)';
+          ctx.beginPath();
+          ctx.moveTo(-18, 2);
+          ctx.lineTo(-34 - Math.sin(this.time * 30) * 5, 7);
+          ctx.lineTo(-18, 12);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // 紫色背包
+      ctx.strokeStyle = '#182436';
+      ctx.lineWidth = 2.2;
+      ctx.fillStyle = '#7e3ff2';
+      roundRectPath(ctx, -20, -4, 10, 22, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // 2) 白绿宇航服双腿与靴子
+      ctx.fillStyle = '#eef5ff';
+      roundRectPath(ctx, -10, 14, 9, 13, 3); ctx.fill(); ctx.stroke();
+      roundRectPath(ctx, 1, 14, 9, 13, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#76ff03';
+      ctx.fillRect(-10, 22, 9, 5);
+      ctx.fillRect(1, 22, 9, 5);
+
+      // 3) 经典白绿胸甲 + 紫色腰带 + 红绿蓝按钮
+      ctx.fillStyle = '#f5f9ff';
+      roundRectPath(ctx, -14, -4, 26, 22, 8);
+      ctx.fill();
+      ctx.stroke();
+      // 亮绿胸板
+      ctx.fillStyle = '#76ff03';
+      roundRectPath(ctx, -12, -3, 22, 13, 5);
+      ctx.fill();
+      ctx.stroke();
+      // 紫色腰带
+      ctx.fillStyle = '#7e3ff2';
+      ctx.fillRect(-12, 11, 22, 5);
+      // 胸前三色按钮（红/绿/蓝）+ 右侧大红圆按钮
+      ctx.fillStyle = '#ff3b30'; ctx.fillRect(-9, 1, 3.2, 3.2);
+      ctx.fillStyle = '#00e676'; ctx.fillRect(-4.5, 1, 3.2, 3.2);
+      ctx.fillStyle = '#29b6f6'; ctx.fillRect(0, 1, 3.2, 3.2);
+      ctx.fillStyle = '#ff2a55';
+      ctx.beginPath(); ctx.arc(6.5, 3, 2.8, 0, Math.PI * 2); ctx.fill();
+
+      // 4) 紫色头套 + 元气笑脸 + 亮晶晶透明太空圆头盔
+      // 紫色头套
+      ctx.fillStyle = '#7e3ff2';
+      ctx.beginPath();
+      ctx.arc(-1, -15, 11.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // 脸庞
+      ctx.fillStyle = '#ffd9b3';
+      ctx.beginPath();
+      ctx.arc(1, -14, 8.2, 0, Math.PI * 2);
+      ctx.fill();
+      // 自信大眼与笑容
+      ctx.fillStyle = '#182436';
+      ctx.beginPath();
+      ctx.arc(-1.5, -16, 1.8, 0, Math.PI * 2);
+      ctx.arc(4.8, -16, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#182436';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(1.8, -12.5, 3.8, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+      // 透明玻璃圆头盔 + 弧形高光
+      ctx.fillStyle = 'rgba(170, 240, 255, 0.24)';
+      ctx.strokeStyle = '#d9f8ff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, -15, 15.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, -15, 11.5, Math.PI * 1.15, Math.PI * 1.48);
+      ctx.stroke();
+
+      // 5) 前伸右臂 + 经典红色腕部激光炮口
+      ctx.strokeStyle = '#182436';
+      ctx.lineWidth = 2;
+      ctx.fillStyle = '#f5f9ff';
+      roundRectPath(ctx, 7, -2, 18, 9, 4);
+      ctx.fill();
+      ctx.stroke();
+      // 绿色臂甲环
+      ctx.fillStyle = '#76ff03';
+      ctx.fillRect(11, -2, 6, 9);
+      // 发光腕部激光头（飞翼巴斯带强化紫金炮口）
+      ctx.fillStyle = isWingMaster ? '#ff2a55' : '#ff3b30';
+      ctx.beginPath();
+      ctx.arc(25, 2.5, isWingMaster ? 5.2 : 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // 激光充能闪点
+      ctx.fillStyle = '#d9ff66';
+      ctx.beginPath();
+      ctx.arc(26.5, 2.5, 2 + Math.sin(this.time * 16) * 0.8, 0, Math.PI * 2);
+      ctx.fill();
 
       ctx.restore();
     }
@@ -3349,6 +3590,7 @@
       ctx.fillRect(-17, -37, 34 * ratio, 3);
       ctx.restore();
     }
+
 
     renderHazards(ctx) {
       this.hazards.forEach(h => {
@@ -3653,7 +3895,18 @@
         }
       };
 
-      this.canvas.addEventListener('pointerdown', (e) => {
+      // 同时兼容微信 X5/iOS touchstart 与桌面 mousedown（去抖防双触发）
+      let lastTouchTs = 0;
+      this.canvas.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length === 0) return;
+        e.preventDefault();
+        lastTouchTs = Date.now();
+        const t = e.touches[0];
+        handlePoint(t.clientX, t.clientY);
+      }, { passive: false });
+
+      this.canvas.addEventListener('mousedown', (e) => {
+        if (Date.now() - lastTouchTs < 500) return;
         e.preventDefault();
         handlePoint(e.clientX, e.clientY);
       });
@@ -3665,7 +3918,7 @@
       PLANT_DEFS.forEach(p => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'plant-card';
+        btn.className = 'plant-card' + (p.isBuzz ? ' buzz-card' : '');
         btn.dataset.plant = p.id;
         btn.innerHTML = `
           <span class="card-emoji">${p.emoji}</span>
@@ -3740,13 +3993,13 @@
         document.getElementById('resultHeadTitle').textContent = '🎉 胜利大庆祝！';
         document.getElementById('resultEmoji').textContent = '🏆✨';
         document.getElementById('resultTitle').textContent = `太棒了！你打败了「${this.boss.name}」！`;
-        document.getElementById('resultDesc').textContent = '小天才指挥官操作超级厉害，快去挑战下一位大 Boss 吧！';
+        document.getElementById('resultDesc').textContent = '原创设计师 朱岩瞳 和巴斯光年联手大获全胜，快去挑战下一位大 Boss 吧！';
       } else {
         sfx.lose();
         document.getElementById('resultHeadTitle').textContent = '💪 差一点点！';
         document.getElementById('resultEmoji').textContent = '🛡️🔥';
         document.getElementById('resultTitle').textContent = '僵尸冲进基地啦！';
-        document.getElementById('resultDesc').textContent = '别灰心！多放几排机枪豌豆和寒冰射手，拿能量豆放超级大招就能轻松赢！';
+        document.getElementById('resultDesc').textContent = '别灰心！多召唤几位巴斯光年和飞翼巴斯，拿能量豆放超级大招就能轻松赢！';
       }
 
       document.getElementById('resultStats').innerHTML = `
@@ -3758,26 +4011,19 @@
       modal.classList.add('open');
     }
 
-    renderPreviews() {
+    renderPreviewsOnce() {
       const c1 = document.getElementById('previewDeepSea').getContext('2d');
       const c2 = document.getElementById('previewSpace').getContext('2d');
-      const drawPrev = () => {
-        const t = performance.now() / 1000;
-        if (document.getElementById('menuScreen').style.display !== 'none') {
-          c1.clearRect(0, 0, 180, 180);
-          drawDeepSeaBoss(c1, 98, 96, 0.54, t, { shieldHp: 7000 });
-          c2.clearRect(0, 0, 180, 180);
-          drawSpaceBoss(c2, 90, 96, 0.54, t, {});
-        }
-        requestAnimationFrame(drawPrev);
-      };
-      requestAnimationFrame(drawPrev);
+      c1.clearRect(0, 0, 180, 180);
+      drawDeepSeaBoss(c1, 98, 96, 0.54, 0.6, { shieldHp: 7000 });
+      c2.clearRect(0, 0, 180, 180);
+      drawSpaceBoss(c2, 90, 96, 0.54, 0.6, {});
     }
 
     loop(ts) {
-      const dt = Math.min(0.05, (ts - (this.lastTs || ts)) / 1000);
+      const dt = Math.min(0.05, Math.max(0, (ts - (this.lastTs || ts)) / 1000));
       this.lastTs = ts;
-      if (this.running) {
+      if (this.running && !document.hidden) {
         this.update(dt);
         this.render();
       }
