@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="app-version" content="v3">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="icon" href="data:,">
 <title>深海与太空：Boss大冒险 · 原创设计师朱岩瞳</title>
 <style>
@@ -908,7 +912,7 @@
     <div class="menu-header">
       <div class="title-wrap">
         <h1>🌊 深海与太空：Boss大冒险 🚀</h1>
-        <div class="title-sub">✨ 原创设计师：朱岩瞳 · 巴斯光年参战特别版</div>
+        <div class="title-sub">✨ 原创设计师：朱岩瞳 · 巴斯光年参战特别版 · v3</div>
       </div>
       <div class="menu-tools">
         <div class="diff-switch" role="group" aria-label="难度选择">
@@ -1094,10 +1098,32 @@
   'use strict';
 
   /* =========================================================
-     0. 微信 WebView 适配初始化（隐藏降级提示 + 动态视口高度）
+     0. 微信 WebView 适配初始化（隐藏降级提示 + 同链接自动更新 + 动态视口高度）
      ========================================================= */
+  const APP_VERSION = 'v3';
   const jsTip = document.getElementById('jsFallbackTip');
   if (jsTip) jsTip.style.display = 'none';
+
+  // 同链接自动检测新版并破除微信缓存（仅 http/https 生效，离线 file:// 零请求）
+  (function checkAutoUpdate() {
+    try {
+      if ((location.protocol !== 'http:' && location.protocol !== 'https:') || typeof fetch !== 'function') return;
+      const basePath = location.pathname;
+      fetch(basePath + '?_chk=' + Date.now(), { cache: 'no-store' })
+        .then(r => (r && r.ok) ? r.text() : '')
+        .then(html => {
+          if (!html) return;
+          const m = html.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+          const latest = m && m[1];
+          if (!latest || latest === APP_VERSION) return;
+          const guardKey = 'boss_auto_updated_ver';
+          if (window.sessionStorage && sessionStorage.getItem(guardKey) === latest) return;
+          if (window.sessionStorage) sessionStorage.setItem(guardKey, latest);
+          location.replace(basePath + '?v=' + encodeURIComponent(latest));
+        })
+        .catch(() => {});
+    } catch (e) {}
+  })();
 
   function syncViewportHeight() {
     const h = window.innerHeight || document.documentElement.clientHeight || 600;
