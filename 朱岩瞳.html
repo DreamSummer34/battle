@@ -84,7 +84,9 @@
     padding: 4px 10px;
     font-size: 12px;
     font-weight: 700;
-    min-height: 28px;
+    min-height: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
     cursor: pointer;
   }
   @media (orientation: portrait) {
@@ -201,7 +203,7 @@
     font-weight: 800;
     font-size: 13px;
     padding: 0 14px;
-    min-height: 40px;
+    min-height: 44px;
     border-radius: 999px;
     cursor: pointer;
     font-family: inherit;
@@ -453,6 +455,7 @@
   }
   #gameCanvas {
     display: block;
+    flex: none;
     max-width: 100%;
     max-height: 100%;
     border-radius: 12px;
@@ -487,6 +490,7 @@
     opacity: 1;
     transform: translateX(-50%) scale(1);
   }
+  #battleBanner.avoid-top { top: auto; bottom: 3px; }
 
   /* 底部右手拇指热区大操作栏 */
   .bottom-dock {
@@ -573,6 +577,17 @@
     border-color: #ffe066;
     background: linear-gradient(180deg, #6938bd 0%, #24804e 100%);
   }
+  .plant-card.guide::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    border-radius: 10px;
+    border: 3px solid #fff176;
+    box-shadow: inset 0 0 10px #ffb300;
+    pointer-events: none;
+    animation: guidePulse 0.65s ease-in-out infinite alternate;
+  }
+  @keyframes guidePulse { from { opacity: 0.35; } to { opacity: 1; } }
   .card-emoji {
     font-size: 20px;
     line-height: 1;
@@ -776,6 +791,18 @@
     line-height: 1.5;
     color: #dceeff;
   }
+  #honorBadge {
+    width: fit-content;
+    margin: 0 auto 6px;
+    padding: 5px 13px;
+    border: 1px solid #fff5a0;
+    border-radius: 20px;
+    font-weight: 900;
+    font-size: 14px;
+    color: #653100;
+    background: linear-gradient(175deg, #fff6ae, #ffc445);
+    box-shadow: 0 2px 0 #a9620d;
+  }
   .result-hero {
     text-align: center;
     padding: 8px 6px 4px;
@@ -808,33 +835,45 @@
   /* 矮屏幕横屏（如 844x390）紧凑微调，保证画布与弹窗完整视野 */
   @media (max-height: 430px) {
     .top-hud { min-height: 44px; padding-top: 3px; padding-bottom: 3px; }
-    .btn-ghost { min-height: 36px; min-width: 36px; padding: 0 9px; font-size: 12px; }
+    .btn-ghost { min-height: 44px; min-width: 44px; padding: 0 9px; font-size: 12px; }
     .bottom-dock { padding-top: 4px; padding-bottom: 4px; }
     .sun-box { min-height: 48px; min-width: 58px; }
     .plant-card { height: 50px; min-width: 68px; }
     .tool-btn { height: 50px; }
     .boss-card { padding: 10px 12px; }
     .boss-preview-canvas { width: 88px; height: 88px; }
+    .result-hero { padding: 0; }
+    .result-emoji { font-size: 32px; }
+    .result-title { font-size: 18px; margin: 3px 0; }
+    .result-stats { margin-top: 6px; gap: 5px; }
+    .stat-chip { padding: 4px 8px; font-size: 12px; }
     .modal-backdrop { padding: 8px; }
     .modal-card { max-height: calc(var(--app-h, 100vh) - 16px); border-radius: 16px; }
     .modal-head { padding: 6px 12px; }
     .modal-head h3 { font-size: 15px; }
     .modal-body { padding: 8px 12px; }
     .modal-foot { padding: 6px 12px; }
-    .modal-foot .btn { min-height: 38px; font-size: 13px; padding: 0 14px; }
+    .modal-foot .btn { min-height: 44px; font-size: 13px; padding: 0 14px; }
     .codex-tabs { margin-bottom: 8px; }
-    .codex-tab { min-height: 34px; font-size: 12.5px; }
+    .codex-tab { min-height: 44px; font-size: 12.5px; }
     .codex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .codex-item { padding: 7px 9px; }
     .codex-item-title { font-size: 12.5px; }
     .codex-item-desc { font-size: 11px; line-height: 1.38; }
   }
 
+  @media (min-width: 761px) and (max-height: 430px) {
+    .boss-card { padding: 8px 12px; gap: 6px; }
+    .boss-card-body { gap: 8px; }
+    .boss-info h2 { margin-bottom: 4px; font-size: 20px; line-height: 1.2; }
+    .skill-tags { gap: 3px 4px; }
+    .skill-tag { padding: 1px 5px; line-height: 14px; }
+  }
   /* 窄屏竖屏（如 390x844）精简顶栏防按钮裁切 */
   @media (max-width: 520px) {
     .top-hud { gap: 4px; padding-left: 6px; padding-right: 6px; }
     .hud-left, .hud-right { gap: 4px; }
-    .top-hud .btn-ghost { min-width: 36px; min-height: 38px; padding: 0 7px; font-size: 13px; }
+    .top-hud .btn-ghost { min-width: 44px; min-height: 44px; padding: 0 7px; font-size: 13px; }
     .hud-btn-label { display: none; }
     .boss-bar-header { font-size: 11px; }
     .shield-row { font-size: 10px; gap: 4px; }
@@ -842,6 +881,15 @@
     .boss-card-footer { flex-wrap: wrap; }
     .boss-preview-canvas { width: 88px; height: 88px; }
     .menu-header { gap: 8px; }
+    .top-hud { min-height: 62px; }
+    .shield-row { white-space: nowrap; }
+  }
+  @media (max-width: 375px) {
+    .boss-bar-header { flex-wrap: wrap; gap: 0 4px; }
+    .shield-row > span:first-child { display: none; }
+    .bottom-dock { gap: 4px; padding-left: 4px; padding-right: 4px; }
+    .sun-box { min-width: 50px; }
+    .action-tools .tool-btn { min-width: 48px; }
   }
 </style>
 </head>
@@ -924,7 +972,7 @@
       </div>
     </div>
 
-    <div class="menu-tip">💡 玩法口诀：先种「双子葵」攒阳光 → 召唤「巴斯光年 / 飞翼巴斯」狂打 Boss → 拿到发光「能量豆」放超级大招！</div>
+    <div class="menu-tip">💡 玩法口诀：先种「双子葵」攒阳光（3 秒自动吸取） → 召唤「巴斯光年 / 飞翼巴斯」狂打 Boss → 拿到发光「能量豆」放超级大招！</div>
   </section>
 
   <!-- ==================== 战斗主界面 ==================== -->
@@ -1025,6 +1073,7 @@
       </div>
       <div class="modal-body">
         <div class="result-hero">
+          <div id="honorBadge" hidden>🏅 原创设计师：朱岩瞳 · 勋章认证</div>
           <div class="result-emoji" id="resultEmoji">🏆</div>
           <h2 class="result-title" id="resultTitle">太棒了！大获全胜！</h2>
           <p id="resultDesc" style="margin:4px 0;color:#d6ebff;font-size:14px;"></p>
@@ -1055,11 +1104,6 @@
     document.documentElement.style.setProperty('--app-h', h + 'px');
   }
   syncViewportHeight();
-  window.addEventListener('resize', syncViewportHeight);
-  window.addEventListener('orientationchange', () => {
-    setTimeout(syncViewportHeight, 120);
-    setTimeout(syncViewportHeight, 360);
-  });
 
   /* =========================================================
      1. 核心常量与植物/图鉴配置
@@ -1073,6 +1117,11 @@
   const CELL_W = 86;
   const CELL_H = 92;
   const BOSS_ZONE_X = GRID_X + COLS * CELL_W; // 680
+  const MOWER_SPEED = 520;
+  const SUB_SPEED = 390;
+  const FIRE_FLIGHT = 0.65;
+  const VICTORY_MS = 1100;
+  const TAU = Math.PI * 2;
 
   const BUZZ_SVG = '<svg viewBox="0 0 36 30" aria-hidden="true"><circle cx="18" cy="11" r="9.5" fill="rgba(165,240,255,0.45)" stroke="#d7f7ff" stroke-width="1.6"/><circle cx="18" cy="12" r="6.8" fill="#7e3ff2"/><circle cx="18" cy="12.8" r="5" fill="#ffd9b3"/><circle cx="16.2" cy="12" r="1.1" fill="#182436"/><circle cx="19.8" cy="12" r="1.1" fill="#182436"/><path d="M15.8 14.8 Q18 16.4 20.2 14.8" fill="none" stroke="#182436" stroke-width="1.2" stroke-linecap="round"/><rect x="9" y="19" width="18" height="9.5" rx="4" fill="#f4f8ff" stroke="#182436" stroke-width="1.4"/><rect x="11" y="20" width="14" height="5.5" rx="2" fill="#76ff03"/><circle cx="14" cy="22.8" r="1.1" fill="#ff3b30"/><circle cx="17" cy="22.8" r="1.1" fill="#29b6f6"/><circle cx="22.2" cy="22.8" r="1.5" fill="#ff3b30"/></svg>';
   const BUZZ_WING_SVG = '<svg viewBox="0 0 40 30" aria-hidden="true"><polygon points="10,18 1,9 3,15 1,22 10,24" fill="#f4f8ff" stroke="#7e3ff2" stroke-width="1.4"/><polygon points="30,18 39,9 37,15 39,22 30,24" fill="#f4f8ff" stroke="#7e3ff2" stroke-width="1.4"/><line x1="3" y1="13" x2="8" y2="17" stroke="#ff3b30" stroke-width="2"/><line x1="37" y1="13" x2="32" y2="17" stroke="#ff3b30" stroke-width="2"/><circle cx="20" cy="11" r="9.2" fill="rgba(165,240,255,0.45)" stroke="#d7f7ff" stroke-width="1.6"/><circle cx="20" cy="12" r="6.5" fill="#7e3ff2"/><circle cx="20" cy="12.8" r="4.8" fill="#ffd9b3"/><circle cx="18.3" cy="12" r="1.1" fill="#182436"/><circle cx="21.7" cy="12" r="1.1" fill="#182436"/><rect x="11" y="19" width="18" height="9.5" rx="4" fill="#f4f8ff" stroke="#182436" stroke-width="1.4"/><rect x="13" y="20" width="14" height="5.5" rx="2" fill="#76ff03"/><circle cx="23.5" cy="22.8" r="1.5" fill="#ff3b30"/></svg>';
@@ -1089,19 +1138,19 @@
   const CODEX_DATA = {
     deepsea: [
       { title: '🌊 深海之影（本体 47,000 血）', desc: '左蓝右红巨型潜艇机器人，头顶两根橙球雷达触角，潜伏在深海波浪中，拥有极高防御和五花八门的深海兵器！' },
-      { title: '🛡️ 蓝钻绿十字水幕护盾（7,000 血）', desc: '悬浮在 Boss 右上方的钻石医疗核心，张开巨大深蓝色水幕挡住攻击。如果连续 5 秒没受到伤害，就会立刻回复 1000 血！击破它会让 Boss 眩晕并掉落能量豆。' },
-      { title: '🔥 3×3 火爆炸炮', desc: '机身左侧的橙黄色火炮锁定 3×3 红色闪烁区域，2.6 秒后轰然爆炸，清除范围内植物。' },
-      { title: '⚡ 四根深海触手 · 紫色激光', desc: '海面伸出 4 根黄白条纹橙球触手，一起连线蓄力发射紫色激光秒杀植物！小秘密：蓄力时狂点触手顶上的橙色圆球可以打断它！' },
+      { title: '🛡️ 蓝钻绿十字水幕护盾（7,000 血）', desc: '悬浮在 Boss 右上方的钻石医疗核心，张开巨大深蓝色水幕挡住攻击。如果连续 5 秒没受到伤害，就会立刻回复 1000 血！击破后 Boss 眩晕并掉落能量豆。开心模式破盾后不会重开，挑战模式下本体降到一半血时会再开一次盾。' },
+      { title: '🔥 3×3 火爆炸炮', desc: '机身左侧的橙黄色火炮锁定 3×3 红色闪烁区域，开心模式 2.8 秒、挑战模式 2.3 秒后爆炸，清除范围内植物。' },
+      { title: '⚡ 四根深海触手 · 紫色激光', desc: '海面伸出 4 根黄白条纹橙球触手，一起连线蓄力发射紫色激光秒杀植物！点橙球打断，四根全断再得 50 阳光！' },
       { title: '🌀 红蓝伸出机关（伸出→张开）', desc: '从水面悄悄伸出红蓝圆柱，随后张开成高速旋转的红蓝十字螺旋桨，单格秒杀植物。' },
-      { title: '🚤 迷你红蓝潜艇穿梭', desc: '右下角红黄喷口小潜艇发出警报，沿整行高速穿梭突袭，秒杀沿途植物。' }
+      { title: '🚤 迷你红蓝潜艇穿梭', desc: '右下角红黄喷口小潜艇发出警报，沿整行高速突袭，秒杀沿途植物。金甲坚果消耗一层金甲，或出动中的守护推车，都能拦下潜艇！' }
     ],
     space: [
       { title: '🚀 太空飞行者（本体 45,000 血）', desc: '喷射红黄大火焰悬空飞行的外星太空堡垒，尖头鼻锥藏着红色三角核心眼，机身布满蓝青电路符文！' },
-      { title: '🎈 机械臂电弧 + Z声波（让植物失重）', desc: '发出蓝色声波和电弧让 2~3 株植物浮空失重暂停攻击！快用手指点击飘起来的植物，把它拉回地面！' },
+      { title: '🎈 机械臂电弧 + Z声波（让植物失重）', desc: '发出蓝色声波和电弧让 2~3 株植物浮空失重，暂停攻击，仍会受到范围伤害。看到警示框要小心！点植物拉回可提升 35% 攻速，持续 3 秒。选中能量豆还能同时放大招。挑战模式下 7 秒不拉回会飘走！' },
       { title: '🧬 双螺旋红白柱塞炮（单格秒杀）', desc: '右上角高耸的蓝紫双螺旋能量柱，蓄力瞄准后发射螺旋光束，单格秒杀植物。' },
       { title: '🧟 胶囊单格召僵尸 & 黑触须召僵尸', desc: '左侧发射管会投出红蓝 Z 字胶囊单格空投僵尸，下方黑色机械触须还会不断召唤成群太空僵尸。' },
-      { title: '💣 机械爪概率炸弹（红20% / 蓝10%）', desc: '🔴 红色炸弹（20%概率）：3×3 范围大爆炸！\n🔵 蓝色炸弹（10%概率）：生成闪亮冰块，让踩上去的僵尸飞速滑行加速！' },
-      { title: '☠️ 机械爪概率炸弹（紫20% / 黑50%）', desc: '🟣 紫色炸弹（20%概率）：留下 3×3 紫色毒雾，每秒对植物造成 10 点持续伤害！\n⚫ 黑色炸弹（50%概率）：精准单格大爆炸！' }
+      { title: '💣 机械爪概率炸弹（红20% / 蓝10%）', desc: '🔴 红色炸弹（20%概率）：3×3 范围大爆炸！\n🔵 蓝色炸弹（10%概率）：生成 2～3 格冰道，僵尸踩上去会加速！' },
+      { title: '☠️ 机械爪概率炸弹（紫20% / 黑50%）', desc: '🟣 紫色炸弹（20%概率）：留下 3×3 紫色毒雾，每秒伤害 10 点，共 6 次。重叠区域只刷新时间，伤害不叠加！\n⚫ 黑色炸弹（50%概率）：精准单格大爆炸！' }
     ]
   };
 
@@ -1185,7 +1234,14 @@
     powerup()   { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, f * 1.04, 0.14, 'triangle', 0.1, i * 0.06)); }
     antiGrav()  { this.tone(260, 760, 0.28, 'sine', 0.09); }
     pullBack()  { this.tone(720, 320, 0.12, 'sine', 0.12); this.tone(520, 880, 0.1, 'triangle', 0.08, 0.08); }
-    win()       { [523, 659, 784, 1046, 1318].forEach((f, i) => this.tone(f, f, 0.24, 'triangle', 0.13, i * 0.09)); }
+    win() {
+      [523, 659, 784, 1046, 1318].forEach((f, i) => this.tone(f, f, 0.24, 'triangle', 0.13, i * 0.09));
+      // 错开几组上扬的欢呼声与掌声。
+      [370, 462, 554, 415, 494].forEach((f, i) => {
+        this.tone(f, f * 2.2, 0.55, 'sine', 0.055, 0.16 + i * 0.075);
+      });
+      this.noise(0.85, 0.09);
+    }
     lose()      { [400, 340, 280, 200].forEach((f, i) => this.tone(f, f * 0.9, 0.26, 'sawtooth', 0.1, i * 0.14)); }
   }
   const sfx = new SoundFX();
@@ -1193,6 +1249,29 @@
   /* =========================================================
      3. 通用绘图工具与双 Boss 精细原画渲染
      ========================================================= */
+  function glow(ctx, x, y, radius, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    const alpha = ctx.globalAlpha;
+    for (let i = 3; i >= 1; i--) {
+      ctx.globalAlpha = alpha * (i === 1 ? 1 : 0.23);
+      ctx.beginPath();
+      ctx.arc(x, y, radius * i / 3, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function spark(ctx, x, y, size) {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const r = i % 2 ? size * 0.32 : size;
+      ctx.lineTo(x + Math.cos(i * TAU / 8) * r, y + Math.sin(i * TAU / 8) * r);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
   function roundRectPath(ctx, x, y, w, h, r) {
     const rr = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -1302,6 +1381,28 @@
       ctx.fillStyle = '#28c76f';
       ctx.fillRect(19, -15, 6, 20);
       ctx.fillRect(12, -8, 20, 6);
+      ctx.restore();
+    } else if (bossState.smokeTimer > 0) {
+      const age = 1.2 - bossState.smokeTimer;
+      ctx.save();
+      ctx.translate(modX, modY);
+      ctx.globalAlpha = Math.min(1, bossState.smokeTimer * 3);
+      ctx.fillStyle = '#304460';
+      ctx.strokeStyle = '#93afc4';
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, -22, -24, 58, 34, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#111f33';
+      ctx.fillRect(-14, -10, 42, 6);
+      for (let i = 0; i < 6; i++) {
+        const u = age - i * 0.12;
+        if (u < 0 || u > 0.6) continue;
+        ctx.globalAlpha = 0.6 - u;
+        ctx.fillStyle = i % 2 ? '#c5d8ea' : '#485771';
+        ctx.beginPath();
+        ctx.arc(5 + Math.sin(i + u * 7) * 12, -12 - u * 115, 7 + u * 18, 0, TAU);
+        ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -1525,7 +1626,7 @@
     // 2) 右上角蓝紫双螺旋红白柱塞炮管（单格秒杀植物）
     ctx.save();
     ctx.translate(46, -126);
-    const pistonPump = Math.sin(t * 6) * 4;
+    const pistonPump = bossState.locking ? Math.sin(t * 29) * 8 : Math.sin(t * 6) * 4;
     // 红白斜纹活塞杆
     ctx.fillStyle = '#fff';
     ctx.strokeStyle = '#172338';
@@ -1814,6 +1915,12 @@
   class BossGameEngine {
     constructor() {
       this.canvas = document.getElementById('gameCanvas');
+      this.ui = {};
+      ['battleBanner', 'sunCount', 'pfCount', 'pfBtn', 'shovelBtn', 'cardStrip',
+       'hudBossName', 'hudBossHp', 'hudHpFill', 'hudShieldRow', 'hudShieldFill',
+       'hudShieldText'].forEach(id => { this.ui[id] = document.getElementById(id); });
+      this.background = null;
+      this.resizePending = true;
       this.ctx = this.canvas.getContext('2d');
       this.difficulty = 'easy'; // easy | hard
       this.stage = 'deepsea';   // deepsea | space
@@ -1850,6 +1957,7 @@
       this.skySunTimer = 4;
       this.zombieWaveTimer = 8;
       this.pfDropTimer = 26;
+      this.hudDirty = false;
       this.hudSyncAccum = 0;
       this.cardUiAccum = 0;
 
@@ -1862,10 +1970,16 @@
 
     initStage(stageId) {
       this.stage = stageId;
+      this.lastTs = performance.now();
+      this.resizePending = true;
+      this.hudSyncAccum = this.cardUiAccum = 0;
       this.over = false;
       this.paused = false;
       this.running = true;
       this.time = 0;
+      this.victory = null;
+      this.shakeTimer = 0;
+      this.guiding = true;
       this.selectedCard = null;
       this.sun = this.difficulty === 'easy' ? 550 : 400;
       this.plantFood = 1;
@@ -1899,11 +2013,11 @@
           shieldMaxHp: 7000,
           shieldHp: 7000,
           shieldNoHitTimer: 0,
-          shieldRegenTimer: 0,
+          secondShieldUsed: false,
           stunTimer: 0,
           hitFlash: 0,
           cannonRecoil: 0,
-          skillTimer: 4.5,
+          skillTimer: 8.0,
           skillIndex: 0,
         };
       } else {
@@ -1917,11 +2031,10 @@
           shieldMaxHp: 0,
           shieldHp: 0,
           shieldNoHitTimer: 0,
-          shieldRegenTimer: 0,
           stunTimer: 0,
           hitFlash: 0,
           cannonRecoil: 0,
-          skillTimer: 4.2,
+          skillTimer: 8.0,
           skillIndex: 0,
         };
       }
@@ -1933,8 +2046,10 @@
       // 贴心开局：送小朋友 1 株双子向日葵，起步立刻有正反馈
       this.placePlant(2, 0, 'sunflower', true);
 
+      this.lastHudHp = null;
+      this.lastShieldHp = null;
+      this.ui.hudBossName.textContent = (stageId === 'deepsea' ? '🌊 ' : '🚀 ') + this.boss.name;
       this.updateHud();
-      this.updateCardUI();
       this.showBanner(stageId === 'deepsea'
         ? '🌊 深海之影登场！先打破 7000 血水幕护盾！'
         : '🚀 太空飞行者登场！小心失重声波与四色炸弹！', 3.4);
@@ -1942,7 +2057,15 @@
     }
 
     showBanner(text, duration = 2.4) {
-      const el = document.getElementById('battleBanner');
+      const el = this.ui.battleBanner;
+      // 橙球计数优先于普通技能播报，防止反制过程中提示丢失。
+      const volley = this.hazards.find(h => h.type === 'tentacleLaser');
+      if (volley) {
+        const left = volley.tentacles.filter(t => t.alive).length;
+        text = `⚡ 还剩 ${left} 根触手！点橙球，全断奖 50 阳光！`;
+        duration = volley.timer;
+      }
+      el.classList.toggle('avoid-top', this.grid[0].some(p => p && p.antiGravTimer > 0));
       el.textContent = text;
       el.classList.add('show');
       this.bannerTimer = duration;
@@ -1952,7 +2075,24 @@
       this.floatTexts.push({ x, y, text, color, size, life: 1.25, maxLife: 1.25 });
     }
 
-    spawnParticles(x, y, color, count = 14, speed = 150) {
+    shake() {
+      this.shakeTimer = 0.1;
+    }
+
+    resetShake() {
+      if (!this.shakeTimer) return;
+      this.shakeTimer = 0;
+      if (!document.hidden) this.render();
+    }
+
+    stopGuide() {
+      if (!this.guiding) return;
+      this.guiding = false;
+      this.updateCardUI();
+    }
+
+    spawnParticles(x, y, color, count = 14, speed = 150, shape = null) {
+      if (this.over) return;
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
         const spd = (0.3 + Math.random() * 0.9) * speed;
@@ -1961,11 +2101,12 @@
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd - 30,
           r: 3 + Math.random() * 5,
-          color,
+          color, shape,
           life: 0.45 + Math.random() * 0.4,
           maxLife: 0.85,
         });
       }
+      if (this.particles.length > 240) this.particles.splice(0, this.particles.length - 240);
     }
 
     cellCenter(r, c) {
@@ -1976,12 +2117,14 @@
     }
 
     placePlant(r, c, plantId, free = false) {
+      if (this.over) return false;
       const def = PLANT_DEFS.find(p => p.id === plantId);
       if (!def) return false;
       if (!free && (this.sun < def.cost || this.cardCooldowns[plantId] > 0)) return false;
 
       // 火爆辣椒直接放整行瞬爆，不需要空位
       if (plantId === 'jalapeno') {
+        this.guiding = false;
         if (!free) {
           this.sun -= def.cost;
           this.cardCooldowns[plantId] = def.cd;
@@ -1997,6 +2140,7 @@
         this.sun -= def.cost;
         this.cardCooldowns[plantId] = def.cd;
       }
+      if (def.isBuzz || plantId === 'snowpea') this.guiding = false;
       this.grid[r][c] = {
         id: plantId,
         row: r,
@@ -2005,6 +2149,11 @@
         maxHp: def.hp,
         actionTimer: plantId === 'sunflower' ? 3.2 : 0.45,
         pfTimer: 0,
+        wingProgress: plantId === 'laser' ? 1 : 0,
+        muzzleFlash: 0,
+        burstLeft: 0,
+        burstTimer: 0,
+        moraleTimer: 0,
         goldArmor: 0,      // 金甲保护（可抵挡 1 次秒杀技）
         antiGravTimer: 0,  // 失重状态倒计时
         floatOffset: 0,
@@ -2020,6 +2169,7 @@
 
     triggerJalapeno(row) {
       const cy = GRID_Y + row * CELL_H + CELL_H / 2;
+      this.shake();
       sfx.explode();
       this.showBanner('🔥 火爆辣椒整行烈焰爆发！', 1.8);
       this.beams.push({
@@ -2039,8 +2189,7 @@
         }
       });
       // 对 Boss 造成高额伤害（2500）
-      const dmg = this.difficulty === 'easy' ? 2800 : 2500;
-      this.damageBoss(dmg, this.boss.x - 40, cy, true);
+      this.damageBoss(2500, this.boss.x - 40, cy, true, 'jalapeno');
       for (let c = 0; c < COLS; c++) {
         const pt = this.cellCenter(row, c);
         this.spawnParticles(pt.x, pt.y, '#ff7043', 8, 120);
@@ -2048,10 +2197,12 @@
     }
 
     activatePlantFood(plant) {
-      if (this.plantFood <= 0) return false;
+      if (this.plantFood <= 0 || plant.pfTimer > 0) return false;
       this.plantFood--;
       this.selectedCard = null;
       plant.antiGravTimer = 0; // 能量豆顺便解除失重
+      plant.floatOffset = 0;
+      if (plant.id === 'wallnut') plant.maxHp = 2600;
       plant.hp = plant.maxHp;
       sfx.powerup();
       const pos = this.cellCenter(plant.row, plant.col);
@@ -2063,12 +2214,11 @@
           this.spawnSun(pos.x + (Math.random() - 0.5) * 60, pos.y - 10, 50);
         }
       } else if (plant.id === 'wallnut') {
-        plant.hp = plant.maxHp * 1.8;
-        plant.maxHp = Math.max(plant.maxHp, 2600);
-        plant.goldArmor = 2; // 可抵御 2 次秒杀！
+        plant.goldArmor = 2; // 补满两层，不叠加
         this.showBanner('🛡️ 钢铁坚果套上黄金无敌盔甲！可挡秒杀！', 2.2);
       } else if (plant.id === 'gatling') {
         plant.pfTimer = 3.0;
+        plant.pfShootAccum = 0;
         this.addFloatText(pos.x, pos.y - 36, '🚀 飞向宇宙，浩瀚无垠！', '#a6ff4d', 17);
         this.showBanner('🚀 巴斯光年展开飞翼！飞向宇宙，浩瀚无垠！', 2.4);
       } else if (plant.id === 'snowpea') {
@@ -2081,20 +2231,41 @@
       } else if (plant.id === 'laser') {
         this.addFloatText(pos.x, pos.y - 36, '⚡ 飞向宇宙，浩瀚无垠！', '#76ff03', 17);
         this.showBanner('⚡ 飞翼巴斯释放超能星际激光柱！', 2.3);
-        this.beams.push({
-          type: 'megaLaser',
-          x1: pos.x + 24,
-          y1: pos.y - 2,
-          x2: this.boss.x + 30,
-          y2: pos.y - 2,
-          life: 0.78,
-          maxLife: 0.78
-        });
-        this.zombies.forEach(z => { if (z.row === plant.row) z.hp -= 1200; });
-        this.damageBoss(2800, this.boss.x - 20, pos.y, true);
+        plant.pfTimer = 0.25;
+        sfx.tone(310, 1240, 0.25, 'sine', 0.09);
       }
       this.updateCardUI();
       return true;
+    }
+
+    // 与绘制右臂共用后坐偏移，发射点随身体浮动。
+    muzzle(p, pos = this.plantPosition(p)) {
+      const kick = p.muzzleFlash / 0.07;
+      return { x: pos.x + 26.5 - 3 * kick, y: pos.y + 2.5 - 4 * kick };
+    }
+
+    firePulse(p, boosted, elapsed) {
+      p.muzzleFlash = 0.07;
+      const tip = this.muzzle(p);
+      this.bullets.push({
+        type: boosted ? 'firePea' : 'pea', row: p.row, x: tip.x, y: tip.y,
+        vx: boosted ? 560 : 470, dmg: boosted ? 110 : 65,
+        pierce: false, slow: false, firstDt: elapsed
+      });
+      sfx.shoot();
+    }
+
+    fireMegaLaser(p) {
+      p.muzzleFlash = 0.07;
+      const tip = this.muzzle(p);
+      this.shake();
+      sfx.laser();
+      this.beams.push({
+        type: 'megaLaser', x1: tip.x, y1: tip.y,
+        x2: this.boss.x + 30, y2: tip.y, life: 0.78, maxLife: 0.78
+      });
+      this.zombies.forEach(z => { if (z.row === p.row) z.hp -= 1200; });
+      this.damageBoss(2800, this.boss.x - 20, tip.y, true);
     }
 
     spawnSun(x, y, value = 50, fromSky = false) {
@@ -2117,11 +2288,15 @@
     /**
      * 对 Boss 造成伤害（自动处理深海之影 7000 血水幕护盾与 5 秒未受伤回血重置）
      */
-    damageBoss(rawDmg, hitX, hitY, isBig = false) {
+    damageBoss(rawDmg, hitX, hitY, isBig = false, source = 'special') {
       if (!this.boss || this.over) return;
       const mult = this.difficulty === 'easy' ? 1.2 : 1.0;
       const stunMult = this.boss.stunTimer > 0 ? 1.25 : 1.0;
-      let dmg = Math.round(rawDmg * mult * stunMult);
+      const factor = source === 'normal' ? 0.58 : 1;
+      const dmg = source === 'jalapeno' ? rawDmg : Math.round(rawDmg * factor * mult * stunMult);
+      let bodyDamage = dmg;
+      let shieldChanged = false;
+      this.hudDirty = true;
       this.boss.hitFlash = 0.14;
 
       // 若水幕护盾存在，先由水幕护盾吸收，并立即重置 5 秒未受伤回血计时！
@@ -2130,6 +2305,7 @@
         const absorbed = Math.min(this.boss.shieldHp, dmg);
         this.boss.shieldHp -= absorbed;
         this.stats.dealt += absorbed;
+        bodyDamage -= absorbed;
         if (isBig || Math.random() < 0.28) {
           this.addFloatText(hitX - 18, hitY - 12, `-${absorbed} 盾`, '#64e8ff', isBig ? 20 : 14);
         }
@@ -2138,35 +2314,44 @@
         if (this.boss.shieldHp <= 0) {
           this.boss.shieldHp = 0;
           this.boss.stunTimer = 4.2;
-          this.boss.shieldRegenTimer = this.difficulty === 'easy' ? 30 : 22;
+          shieldChanged = true;
           sfx.shieldBreak();
+          this.shake();
+          this.boss.smokeTimer = 1.2;
+          this.spawnParticles(this.boss.x - 98, this.boss.y - 24, '#b2fbff', 24, 280, 'crystal');
           this.spawnParticles(this.boss.x - 80, this.boss.y, '#40e0ff', 36, 230);
           this.spawnEnergyDrop(this.boss.x - 130, this.boss.y - 30);
           this.showBanner('💥 水幕护盾击碎！深海之影眩晕并掉落能量豆！', 2.8);
-          // 溢出伤害打进本体
-          const overflow = dmg - absorbed;
-          if (overflow > 0) {
-            this.boss.hp = Math.max(0, this.boss.hp - overflow);
-            this.stats.dealt += overflow;
-          }
         }
       } else {
-        this.boss.hp = Math.max(0, this.boss.hp - dmg);
-        this.stats.dealt += dmg;
         if (isBig || Math.random() < 0.25) {
-          this.addFloatText(hitX, hitY - 12, `-${dmg}`, isBig ? '#ffea00' : '#ffab40', isBig ? 22 : 14);
+          this.addFloatText(hitX, hitY - 12, `-${Math.min(this.boss.hp, dmg)}`, isBig ? '#ffea00' : '#ffab40', isBig ? 22 : 14);
         }
         this.spawnParticles(hitX, hitY, '#ffca28', isBig ? 16 : 4, 120);
       }
 
-      this.updateHud();
+      // 直击与破盾溢出走同一路径，只计实际扣除的本体血量。
+      const effective = Math.min(this.boss.hp, bodyDamage);
+      this.boss.hp -= effective;
+      this.stats.dealt += effective;
       if (this.boss.hp <= 0) {
         this.finishGame(true);
+        return;
       }
+      if (this.boss.id === 'deepsea' && this.difficulty === 'hard' &&
+          !this.boss.secondShieldUsed && this.boss.hp <= this.boss.maxHp / 2) {
+        this.boss.secondShieldUsed = true;
+        this.boss.shieldHp = this.boss.shieldMaxHp;
+        this.boss.shieldNoHitTimer = 0;
+        shieldChanged = true;
+        sfx.heal();
+        this.showBanner('🛡️ 半血挑战！深海之影最后一次展开 7000 血水幕护盾！', 2.4);
+      }
+      if (shieldChanged) this.updateHud();
     }
 
     /**
-     * 尝试秒杀单格植物（遵循原画“单格秒杀植物”，但金甲坚果可抵御 1 次）
+     * 尝试秒杀单格植物（遵循原画“单格秒杀植物”，每层金甲可抵御 1 次）
      */
     instaKillCell(r, c, fxColor = '#ff5252', label = '秒杀!') {
       if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
@@ -2264,7 +2449,7 @@
       const t = this.pickTargetCell();
       const cr = Math.max(1, Math.min(ROWS - 2, t.r));
       const cc = Math.max(1, Math.min(COLS - 2, t.c));
-      this.boss.cannonRecoil = 1;
+      // 最后 0.65 秒用于炮弹飞行，原有躲避窗口不变。
       sfx.warn();
       this.showBanner('🔥 深海之影发动「3×3 火爆炸」！', 2.4);
       this.hazards.push({
@@ -2279,7 +2464,6 @@
     // --- 深海之影技能 2：4 根触手一起发射紫色激光秒杀植物（点击橙球可打断！） ---
     castDeepSeaTentacleLaser() {
       sfx.warn();
-      this.showBanner('⚡ 四根触手蓄力紫激光！狂点橙球可打断！', 3.0);
       const occ = this.getOccupiedCells();
       // 4 根触手固定在海面左侧/中场优雅排布，对应原画 4 根触手
       const anchors = [
@@ -2308,6 +2492,7 @@
           alive: true,
         })),
       });
+      this.showBanner();
     }
 
     // --- 深海之影技能 3：红蓝伸出装置（伸出时→张开时单格秒杀植物） ---
@@ -2367,7 +2552,7 @@
         const pick = occ.splice(idx, 1)[0];
         pick.plant.antiGravTimer = 7.0;
       }
-      this.showBanner('🎈 太空声波让植物失重了！快点植物拉回地面！', 3.0);
+      this.showBanner('🎈 失重只停攻击，仍怕范围伤害！快点植物拉回！', 3.0);
     }
 
     // --- 太空飞行者技能 2：单格生成僵尸（红蓝 Z 字胶囊） ---
@@ -2416,6 +2601,7 @@
 
     // --- 太空飞行者技能 5：右侧机械爪四色概率炸弹（严格 20%红 / 10%蓝 / 20%紫 / 50%黑） ---
     castSpaceProbBomb(forceColor = null) {
+      if (this.over) return;
       let color = forceColor;
       if (!color) {
         const roll = Math.random() * 100;
@@ -2432,8 +2618,8 @@
 
       const labels = {
         red:    '🔴 红色炸弹(20%)：3×3 火焰爆炸！',
-        blue:   '🔵 蓝色炸弹(10%)：生成冰块，僵尸加速！',
-        purple: '🟣 紫色炸弹(20%)：3×3 毒雾(1秒10伤害)！',
+        blue:   '🔵 蓝色炸弹(10%)：生成 2～3 格冰道，僵尸加速！',
+        purple: '🟣 紫色炸弹(20%)：3×3 毒雾，每秒 10 点，共 6 次！',
         black:  '⚫ 黑色炸弹(50%)：单格爆炸！',
       };
       sfx.warn();
@@ -2457,27 +2643,32 @@
        6. 主循环更新逻辑
        ========================================================= */
     update(dt) {
-      this.time += dt;
       if (!this.running || this.paused || this.over) return;
+      this.time += dt;
       this.stats.duration += dt;
+      this.shakeTimer = Math.max(0, this.shakeTimer - dt);
+      if (this.guiding && this.time + 1e-9 >= 6) this.stopGuide();
+      if (this.boss.smokeTimer > 0) this.boss.smokeTimer -= dt;
 
       if (this.bannerTimer > 0) {
         this.bannerTimer -= dt;
         if (this.bannerTimer <= 0) {
-          document.getElementById('battleBanner').classList.remove('show');
+          this.ui.battleBanner.classList.remove('show');
         }
       }
 
       // 卡片冷却（节流更新 DOM，避免微信 WebView 60fps 回流卡顿）
       let cdChanged = false;
+      let cdReady = false;
       PLANT_DEFS.forEach(p => {
         if (this.cardCooldowns[p.id] > 0) {
           this.cardCooldowns[p.id] = Math.max(0, this.cardCooldowns[p.id] - dt);
           cdChanged = true;
+          if (this.cardCooldowns[p.id] === 0) cdReady = true;
         }
       });
       this.cardUiAccum += dt;
-      if (cdChanged && this.cardUiAccum >= 0.12) {
+      if (cdReady || (cdChanged && this.cardUiAccum + 1e-9 >= 0.1)) {
         this.cardUiAccum = 0;
         this.updateCardUI();
       }
@@ -2514,8 +2705,9 @@
 
       if (this.boss.id === 'deepsea') {
         if (this.boss.shieldHp > 0) {
+          this.hudDirty = true; // 回血倒计时
           this.boss.shieldNoHitTimer += dt;
-          if (this.boss.shieldNoHitTimer >= 5.0) {
+          if (this.boss.shieldNoHitTimer + 1e-9 >= 5.0) {
             this.boss.shieldNoHitTimer = 0;
             if (this.boss.shieldHp < this.boss.shieldMaxHp) {
               const healed = Math.min(1000, this.boss.shieldMaxHp - this.boss.shieldHp);
@@ -2526,14 +2718,6 @@
               this.showBanner('💚 护盾 5 秒未受伤，回复了 1000 血！快持续射击！', 2.4);
             }
           }
-        } else if (this.boss.shieldRegenTimer > 0) {
-          this.boss.shieldRegenTimer -= dt;
-          if (this.boss.shieldRegenTimer <= 0) {
-            this.boss.shieldHp = this.boss.shieldMaxHp;
-            this.boss.shieldNoHitTimer = 0;
-            sfx.heal();
-            this.showBanner('🛡️ 深海之影重新展开 7000 血水幕护盾！', 2.4);
-          }
         }
       }
 
@@ -2542,7 +2726,7 @@
         this.boss.stunTimer -= dt;
       } else {
         this.boss.skillTimer -= dt;
-        if (this.boss.skillTimer <= 0) {
+        if (this.boss.skillTimer <= 1e-9) {
           this.boss.skillTimer = this.difficulty === 'easy' ? 6.6 : 4.9;
           this.triggerBossSkill();
         }
@@ -2554,6 +2738,13 @@
           const p = this.grid[r][c];
           if (!p) continue;
           const pos = this.cellCenter(r, c);
+          const moraleDt = Math.min(dt, p.moraleTimer);
+          p.moraleTimer = Math.max(0, p.moraleTimer - dt);
+          p.muzzleFlash = Math.max(0, p.muzzleFlash - dt);
+          if (p.id === 'gatling') {
+            const direction = p.pfTimer > 0 ? 1 : -1;
+            p.wingProgress = Math.max(0, Math.min(1, p.wingProgress + direction * dt / 0.25));
+          }
 
           // 失重状态处理（太空飞行者）
           if (p.antiGravTimer > 0) {
@@ -2569,44 +2760,53 @@
                 this.addFloatText(pos.x, pos.y - 20, '安全落回!', '#69ff94', 14);
               }
             }
-            continue; // 失重中暂停攻击
+            if (p.id !== 'sunflower' || !this.grid[r][c]) continue; // 只停攻击，双子葵仍产阳光
           } else {
             p.floatOffset *= 0.8;
           }
 
-          // 机枪豌豆大招加特林狂射
+          // 狂射使用独立时钟，最后一帧只累计剩余大招时间。
           if (p.pfTimer > 0) {
-            p.pfTimer -= dt;
-            p.actionTimer -= dt;
-            if (p.actionTimer <= 0) {
-              p.actionTimer = 0.085;
-              this.bullets.push({
-                type: 'firePea', row: r, x: pos.x + 26, y: pos.y - 6 + (Math.random() - 0.5) * 14,
-                vx: 560, dmg: 110, pierce: false, slow: false
-              });
-              sfx.shoot();
+            const activeDt = Math.min(dt, p.pfTimer);
+            p.pfTimer -= activeDt;
+            if (p.pfTimer < 1e-9) p.pfTimer = 0;
+            if (p.id === 'laser') {
+              if (!p.pfTimer) this.fireMegaLaser(p);
+              if (this.over) return;
+              continue;
+            }
+            p.pfShootAccum += activeDt;
+            while (p.pfShootAccum >= 0.085) {
+              p.pfShootAccum -= 0.085;
+              this.firePulse(p, true, p.pfShootAccum);
             }
             continue;
           }
 
-          // 常规植物行为
-          p.actionTimer -= dt;
-          if (p.actionTimer <= 0) {
+          // 士气只缩短普攻周期间隔，不改变四连发的节拍或大招时钟。
+          const attackDt = dt + (p.id === 'sunflower' ? 0 : 0.35 * moraleDt);
+          p.actionTimer -= attackDt;
+          if (p.id === 'gatling') {
+            if (p.burstLeft) p.burstTimer -= dt;
+            if (p.actionTimer <= 1e-9) {
+              p.burstTimer = Math.min(0, p.actionTimer * dt / (attackDt || 1));
+              p.actionTimer += 1.1;
+              p.burstLeft = 4;
+            }
+            while (p.burstLeft && p.burstTimer <= 1e-9) {
+              this.firePulse(p, false, Math.max(0, -p.burstTimer));
+              p.burstTimer += 0.08;
+              p.burstLeft--;
+            }
+            continue;
+          }
+          if (p.actionTimer <= 1e-9) {
             if (p.id === 'sunflower') {
               p.actionTimer = 6.2;
               this.spawnSun(pos.x - 12, pos.y - 8, 50);
               this.spawnSun(pos.x + 14, pos.y - 8, 50);
-            } else if (p.id === 'gatling') {
-              p.actionTimer = 1.1;
-              for (let k = 0; k < 4; k++) {
-                this.bullets.push({
-                  type: 'pea', row: r, x: pos.x + 24 - k * 14, y: pos.y - 8,
-                  vx: 470, dmg: 65, pierce: false, slow: false
-                });
-              }
-              sfx.shoot();
             } else if (p.id === 'snowpea') {
-              p.actionTimer = 1.25;
+              p.actionTimer += 1.25;
               for (let k = 0; k < 2; k++) {
                 this.bullets.push({
                   type: 'ice', row: r, x: pos.x + 24 - k * 16, y: pos.y - 8,
@@ -2615,12 +2815,14 @@
               }
               sfx.shoot();
             } else if (p.id === 'laser') {
-              p.actionTimer = 1.55;
+              p.actionTimer += 1.55;
+              p.muzzleFlash = 0.07;
+              const tip = this.muzzle(p);
               sfx.laser();
               this.beams.push({
                 type: 'plantLaser',
-                x1: pos.x + 20, y1: pos.y - 6,
-                x2: this.boss.x - (this.boss.shieldHp > 0 ? 75 : 20), y2: pos.y - 6,
+                x1: tip.x, y1: tip.y,
+                x2: this.boss.x - (this.boss.shieldHp > 0 ? 75 : 20), y2: tip.y,
                 life: 0.22, maxLife: 0.22
               });
               // 整行穿透所有僵尸 + 直接命中 Boss/护盾
@@ -2630,47 +2832,48 @@
                   this.spawnParticles(z.x, z.y, '#40e0ff', 4, 80);
                 }
               });
-              this.damageBoss(220, this.boss.x - (this.boss.shieldHp > 0 ? 85 : 30), pos.y - 6, false);
+              this.damageBoss(220, this.boss.x - (this.boss.shieldHp > 0 ? 85 : 30), tip.y, false, 'normal');
+              if (this.over) return;
             }
           }
         }
       }
 
-      // 更新子弹
-      const bossHitX = this.boss.shieldHp > 0 ? (this.boss.x - 95) : (this.boss.x - 45);
+      // 沿弹道找最先接触的活目标，后发子弹可以穿过同帧已死的僵尸。
       for (let i = this.bullets.length - 1; i >= 0; i--) {
         const b = this.bullets[i];
-        b.x += b.vx * dt;
-        let hit = false;
-        // 撞僵尸
-        for (let j = 0; j < this.zombies.length; j++) {
-          const z = this.zombies[j];
-          if (z.row === b.row && Math.abs(z.x - b.x) < 24) {
-            z.hp -= b.dmg;
-            if (b.slow) z.slowTimer = 4.5;
-            this.spawnParticles(b.x, b.y, b.type === 'ice' ? '#80d8ff' : (b.type === 'firePea' ? '#ff7043' : '#76ff03'), 4, 80);
-            hit = true;
-            break;
-          }
+        const prevX = b.x;
+        b.x += b.vx * (b.firstDt == null ? dt : b.firstDt);
+        b.firstDt = null;
+        const bossHitX = this.boss.x - (this.boss.shieldHp > 0 ? 95 : 45);
+        let target = null;
+        for (const z of this.zombies) {
+          if (z.hp <= 0 || z.row !== b.row || z.x + 24 < prevX ||
+              z.x - 24 > Math.min(b.x, bossHitX)) continue;
+          if (!target || z.x < target.x) target = z;
         }
-        if (hit) {
-          this.bullets.splice(i, 1);
+        if (target) {
+          target.hp -= b.dmg;
+          if (b.slow) target.slowTimer = 4.5;
+          this.spawnParticles(Math.max(prevX, target.x - 24), b.y,
+            b.type === 'ice' ? '#80d8ff' : (b.type === 'firePea' ? '#ff7043' : '#76ff03'), 4, 80);
+        } else if (b.x >= bossHitX) {
+          const boosted = b.type === 'firePea';
+          this.damageBoss(b.dmg, bossHitX, b.y, boosted, boosted ? 'special' : 'normal');
+          if (this.over) return;
+        } else {
           continue;
         }
-        // 撞 Boss / 水幕护盾
-        if (b.x >= bossHitX) {
-          this.damageBoss(b.dmg, bossHitX, b.y, b.type === 'firePea');
-          this.bullets.splice(i, 1);
-        }
+        this.bullets.splice(i, 1);
       }
 
-      // 更新阳光/能量豆掉落（3.2 秒自动磁吸飞入，适合小朋友！）
+      // 阳光和能量豆 3 秒后自动磁吸
       for (let i = this.suns.length - 1; i >= 0; i--) {
         const s = this.suns[i];
         s.age += dt;
         if (!s.collecting) {
           if (s.y < s.targetY) s.y = Math.min(s.targetY, s.y + 110 * dt);
-          if (s.age > 3.2) s.collecting = true;
+          if (s.age + 1e-9 >= 3.0) s.collecting = true;
         }
         if (s.collecting) {
           const tx = s.isPlantFood ? 820 : 50;
@@ -2694,6 +2897,8 @@
       // 更新 Boss 技能与场地持续效果（冰道、毒雾、触手、潜艇、螺旋桨、炸弹、胶囊）
       this.updateHazards(dt);
 
+      // 先记录越线，再让本帧已出动的推车完成冲撞，Boss 同帧归零优先。
+      let breached = false;
       // 更新僵尸
       for (let i = this.zombies.length - 1; i >= 0; i--) {
         const z = this.zombies[i];
@@ -2752,16 +2957,15 @@
             sfx.powerup();
             this.showBanner(`🚜 第 ${z.row + 1} 行守护小推车出动清场！`, 2.0);
           } else if (z.x < 16) {
-            this.finishGame(false);
-            return;
+            breached = true;
           }
         }
       }
 
       // 更新小推车
-      this.mowers.forEach(m => {
-        if (!m.active) return;
-        m.x += 520 * dt;
+      for (const m of this.mowers) {
+        if (!m.active) continue;
+        m.x += MOWER_SPEED * dt;
         this.zombies.forEach(z => {
           if (z.row === m.row && Math.abs(z.x - m.x) < 34) {
             z.hp = 0;
@@ -2770,8 +2974,13 @@
         if (m.x > BOSS_ZONE_X + 40) {
           m.active = false;
           this.damageBoss(800, BOSS_ZONE_X, GRID_Y + m.row * CELL_H + CELL_H / 2, true);
+          if (this.over) return;
         }
-      });
+      }
+      if (breached) {
+        this.finishGame(false);
+        return;
+      }
 
       // 光束、粒子、飘字衰减
       for (let i = this.beams.length - 1; i >= 0; i--) {
@@ -2793,12 +3002,24 @@
         if (ft.life <= 0) this.floatTexts.splice(i, 1);
       }
 
-      // HUD 节流刷新（每 0.12s 同步一次 DOM，避免微信 X5 掉帧卡死）
       this.hudSyncAccum += dt;
-      if (this.hudSyncAccum >= 0.12) {
-        this.hudSyncAccum = 0;
-        this.updateHud();
-      }
+      if (this.hudDirty && this.hudSyncAccum + 1e-9 >= 0.1) this.updateHud();
+    }
+
+    fireImpact(h) {
+      this.shake();
+      const center = this.cellCenter(h.r, h.c);
+      this.beams.push({ type: 'shockwave', x1: center.x, y1: center.y, life: 0.46, maxLife: 0.46 });
+    }
+
+    cannonTip() {
+      const b = this.boss, t = this.time;
+      const angle = b.stunTimer > 0 ? Math.sin(t * 14) * 0.08 : 0;
+      const x = -114 + b.cannonRecoil * 10;
+      return {
+        x: b.x + (b.hitFlash > 0 ? Math.sin(t * 60) * 3 : 0) + 1.05 * (x * Math.cos(angle) - 34.5 * Math.sin(angle)),
+        y: b.y + Math.sin(t * 2.2) * 5 + 1.05 * (x * Math.sin(angle) + 34.5 * Math.cos(angle))
+      };
     }
 
     updateHazards(dt) {
@@ -2807,8 +3028,14 @@
 
         if (h.type === 'fire3x3') {
           h.timer -= dt;
+          if (!h.origin && h.timer <= FIRE_FLIGHT) {
+            h.origin = this.cannonTip();
+            this.boss.cannonRecoil = 1;
+            sfx.tone(175, 55, 0.28, 'triangle', 0.18);
+          }
           if (h.timer <= 0) {
             sfx.explode();
+            this.fireImpact(h);
             for (let dr = -1; dr <= 1; dr++) {
               for (let dc = -1; dc <= 1; dc++) {
                 this.instaKillCell(h.r + dr, h.c + dc, '#ff6d00', '🔥 爆炸!');
@@ -2818,12 +3045,6 @@
           }
         } else if (h.type === 'tentacleLaser') {
           h.timer -= dt;
-          const anyAlive = h.tentacles.some(t => t.alive);
-          if (!anyAlive) {
-            this.showBanner('🎉 太厉害了！全部触手都被你点退啦！', 2.0);
-            this.hazards.splice(i, 1);
-            continue;
-          }
           if (h.timer <= 0) {
             sfx.laser();
             h.tentacles.forEach(t => {
@@ -2858,11 +3079,36 @@
               sfx.laser();
             }
           } else {
-            h.x -= 390 * dt;
-            const col = Math.floor((h.x - GRID_X) / CELL_W);
-            if (col >= 0 && col < COLS && !h.hitCols.has(col)) {
+            const prevX = h.x;
+            const mower = this.mowers[h.row];
+            // 相向运动时先算接触时间，截断潜艇路径，再按从右向左的顺序处理沿途格子。
+            const contactTime = mower.active && prevX >= mower.x - 48
+              ? Math.max(0, prevX - mower.x - 48) / (MOWER_SPEED + SUB_SPEED)
+              : Infinity;
+            h.x -= SUB_SPEED * Math.min(dt, contactTime);
+            let blocked = contactTime <= dt ? '推车撞飞潜艇！' : '';
+            for (let col = COLS - 1; col >= 0; col--) {
+              const right = GRID_X + (col + 1) * CELL_W;
+              if (h.x > right || prevX < right - CELL_W || h.hitCols.has(col)) continue;
+              if (blocked && (contactTime === 0 || h.x >= right)) break;
               h.hitCols.add(col);
+              const plant = this.grid[h.row][col];
+              if (plant && plant.goldArmor > 0) {
+                plant.goldArmor--;
+                h.x = Math.min(prevX, right);
+                blocked = '金甲挡住潜艇！';
+                break;
+              }
               this.instaKillCell(h.row, col, '#ff5252', '🚤 潜艇秒杀!');
+            }
+            if (blocked) {
+              this.stats.skillsDodged++;
+              this.shake();
+              sfx.explode();
+              this.spawnParticles(h.x, h.y, '#ffab40', 24, 185);
+              this.addFloatText(h.x, h.y - 24, blocked, '#ffe066', 18);
+              this.hazards.splice(i, 1);
+              continue;
             }
             if (Math.random() < 0.45) {
               this.spawnParticles(h.x + 36, h.y + 6, '#b388ff', 2, 60);
@@ -2898,6 +3144,7 @@
             if (h.bombColor === 'red') {
               // 20%: 3x3 爆炸
               sfx.explode();
+              this.fireImpact(h);
               for (let dr = -1; dr <= 1; dr++) {
                 for (let dc = -1; dc <= 1; dc++) {
                   this.instaKillCell(h.r + dr, h.c + dc, '#ff3b30', '🔴 3×3爆炸!');
@@ -2907,7 +3154,7 @@
               // 10%: 生成冰块，让僵尸加速
               sfx.heal();
               const sc = Math.max(0, h.c - 1);
-              const ec = Math.min(COLS - 1, h.c + 2);
+              const ec = Math.min(COLS - 1, h.c + 1);
               this.hazards.push({
                 type: 'iceTrack',
                 row: h.r,
@@ -2920,13 +3167,17 @@
             } else if (h.bombColor === 'purple') {
               // 20%: 3x3 毒雾，1秒10点伤害
               sfx.antiGrav();
-              this.hazards.push({
-                type: 'poisonCloud',
-                r: h.r,
-                c: h.c,
-                timer: 6.0,
-                tickTimer: 0.05, // 落地即开始按 1 秒周期扣 10 血
-              });
+              // 新毒雾接管重叠格，旧毒雾的非重叠格按原节奏结算。
+              const cells = [];
+              for (let r = h.r - 1; r <= h.r + 1; r++) {
+                for (let c = h.c - 1; c <= h.c + 1; c++) cells.push({ r, c });
+              }
+              for (const cloud of this.hazards) {
+                if (cloud.type !== 'poisonCloud') continue;
+                cloud.cells = cloud.cells.filter(cell =>
+                  Math.abs(cell.r - h.r) > 1 || Math.abs(cell.c - h.c) > 1);
+              }
+              this.hazards.push({ type: 'poisonCloud', r: h.r, c: h.c, cells, ticks: 6, tickTimer: 1 });
               this.addFloatText(h.destX, h.destY - 20, '🟣 3×3 毒雾!', '#e040fb', 18);
             } else {
               // 50%: 单格爆炸
@@ -2939,27 +3190,23 @@
           h.timer -= dt;
           if (h.timer <= 0) this.hazards.splice(i, 1);
         } else if (h.type === 'poisonCloud') {
-          h.timer -= dt;
           h.tickTimer -= dt;
-          if (h.tickTimer <= 0) {
-            h.tickTimer = 1.0; // 严格每 1 秒 10 点伤害！
-            for (let dr = -1; dr <= 1; dr++) {
-              for (let dc = -1; dc <= 1; dc++) {
-                const rr = h.r + dr, cc = h.c + dc;
-                if (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && this.grid[rr][cc]) {
-                  const p = this.grid[rr][cc];
-                  p.hp -= 10;
-                  const pos = this.cellCenter(rr, cc);
-                  this.addFloatText(pos.x, pos.y - 16, '-10 毒', '#ea80fc', 14);
-                  if (p.hp <= 0) {
-                    this.grid[rr][cc] = null;
-                    this.spawnParticles(pos.x, pos.y, '#ce93d8', 10, 100);
-                  }
-                }
+          while (h.cells.length && h.ticks > 0 && h.tickTimer <= 1e-9) {
+            h.tickTimer += 1;
+            h.ticks--;
+            for (const cell of h.cells) {
+              const p = this.grid[cell.r][cell.c];
+              if (!p) continue;
+              p.hp -= 10;
+              const pos = this.cellCenter(cell.r, cell.c);
+              this.addFloatText(pos.x, pos.y + p.floatOffset - 16, '-10 毒', '#ea80fc', 14);
+              if (p.hp <= 0) {
+                this.grid[cell.r][cell.c] = null;
+                this.spawnParticles(pos.x, pos.y, '#ce93d8', 10, 100);
               }
             }
           }
-          if (h.timer <= 0) this.hazards.splice(i, 1);
+          if (!h.cells.length || !h.ticks) this.hazards.splice(i, 1);
         }
       }
     }
@@ -2967,9 +3214,34 @@
     /* =========================================================
        7. 画布渲染（童趣高亮卡通风格）
        ========================================================= */
-    render() {
-      const ctx = this.ctx;
-      ctx.clearRect(0, 0, LOGIC_W, LOGIC_H);
+    resizeCanvas() {
+      const wrap = this.canvas.parentElement;
+      // 扣除 stage-wrap 内边距，CSS 尺寸独立于像素缓冲区，避免重复缩放。
+      const fit = Math.min((wrap.clientWidth - 8) / LOGIC_W, (wrap.clientHeight - 4) / LOGIC_H);
+      if (fit <= 0) return;
+      this.resizePending = false;
+      const canvas = this.canvas;
+      canvas.style.width = LOGIC_W * fit + 'px';
+      canvas.style.height = LOGIC_H * fit + 'px';
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.round(LOGIC_W * fit * dpr);
+      const height = Math.round(LOGIC_H * fit * dpr);
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+        this.background = null;
+      }
+      const scaleX = width / LOGIC_W, scaleY = height / LOGIC_H;
+      this.ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+    }
+
+    // 只保留当前关卡的高清底图，换关或物理分辨率改变时重建。
+    buildBackground() {
+      const layer = document.createElement('canvas');
+      layer.width = this.canvas.width;
+      layer.height = this.canvas.height;
+      const ctx = layer.getContext('2d');
+      ctx.setTransform(layer.width / LOGIC_W, 0, 0, layer.height / LOGIC_H, 0, 0);
 
       // 1) 场景背景
       if (this.stage === 'deepsea') {
@@ -2991,14 +3263,6 @@
           ctx.closePath();
           ctx.fill();
         }
-        ctx.fillStyle = 'rgba(165, 240, 255, 0.24)';
-        for (let i = 0; i < 16; i++) {
-          const bx = (i * 73 + Math.sin(this.time + i) * 18) % LOGIC_W;
-          const by = LOGIC_H - ((this.time * (22 + (i % 5) * 6) + i * 50) % LOGIC_H);
-          ctx.beginPath();
-          ctx.arc(bx, by, 3 + (i % 4), 0, Math.PI * 2);
-          ctx.fill();
-        }
       } else {
         const bg = ctx.createLinearGradient(0, 0, LOGIC_W, LOGIC_H);
         bg.addColorStop(0, '#0c0c2b');
@@ -3007,16 +3271,6 @@
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
 
-        // 闪烁星空 + 远景星球
-        for (let i = 0; i < 48; i++) {
-          const sx = (i * 97) % LOGIC_W;
-          const sy = (i * 53) % LOGIC_H;
-          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(this.time * 2 + i));
-          ctx.fillStyle = `rgba(255, 250, 220, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, (i % 3 === 0) ? 2.2 : 1.3, 0, Math.PI * 2);
-          ctx.fill();
-        }
         // 梦幻土星
         ctx.save();
         ctx.translate(740, 72);
@@ -3049,14 +3303,124 @@
           roundRectPath(ctx, x + 2, y + 2, CELL_W - 4, CELL_H - 4, 8);
           ctx.fill();
           ctx.stroke();
+        }
+      }
+      this.background = layer;
+      this.backgroundStage = this.stage;
+    }
 
-          // 选卡时高亮可种植格
-          if (this.selectedCard && this.selectedCard !== 'shovel' && this.selectedCard !== 'pf') {
-            if (this.selectedCard === 'jalapeno' || !this.grid[r][c]) {
-              ctx.strokeStyle = 'rgba(255, 232, 102, 0.42)';
-              ctx.lineWidth = 2;
-              ctx.stroke();
-            }
+    drawScenery(ctx) {
+      const t = this.time;
+      ctx.save();
+      if (this.stage === 'deepsea') {
+        ctx.strokeStyle = 'rgba(139,240,255,0.21)';
+        for (let i = 0; i < 3; i++) {
+          ctx.lineWidth = 5 - i;
+          ctx.beginPath();
+          for (let x = 0; x <= LOGIC_W; x += 20) {
+            ctx.lineTo(x, 7 + i * 9 + 4 * Math.sin(x / 38 + i + t) + 3 * Math.cos(x / 22 - t));
+          }
+          ctx.stroke();
+          const dir = i === 1 ? -1 : 1;
+          const u = (280 + i * 290 + t * (13 + i * 4)) % 1200 - 100;
+          ctx.save();
+          ctx.translate(dir > 0 ? u : LOGIC_W - u, 96 + i * 174 + Math.sin(t + i) * 9);
+          ctx.scale(dir, 1);
+          ctx.fillStyle = 'rgba(1,27,68,0.32)';
+          for (let j = 0; j < 3; j++) {
+            const x = -j * 32, y = (j === 1 ? -13 : j * 6) + Math.sin(t * 2 + j) * 3;
+            const w = 18 - j * 3;
+            ctx.beginPath();
+            ctx.ellipse(x, y, w, w * 0.38, 0, 0, TAU);
+            ctx.moveTo(x - w * 0.7, y);
+            ctx.lineTo(x - w * 1.55, y - 7);
+            ctx.lineTo(x - w * 1.55, y + 7);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      } else {
+        for (let i = 0; i < 3; i++) {
+          ctx.save();
+          ctx.translate(1040 - (180 + i * 337 + t * (9 + i * 3)) % 1080,
+            64 + i * 182 + Math.sin(t * 0.4 + i) * 30);
+          ctx.rotate(t * (0.25 + i * 0.13));
+          ctx.globalAlpha = 0.52;
+          ctx.fillStyle = '#9586bb';
+          ctx.beginPath();
+          ctx.moveTo(-16, -4); ctx.lineTo(-6, -14); ctx.lineTo(9, -12);
+          ctx.lineTo(16, 4); ctx.lineTo(6, 15); ctx.lineTo(-11, 10);
+          ctx.fill();
+          ctx.fillStyle = '#51466f';
+          ctx.beginPath();
+          ctx.arc(-5, -3, 5, 0, TAU); ctx.fill();
+          ctx.beginPath();
+          ctx.arc(6, 5, 3, 0, TAU); ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    render() {
+      if (this.resizePending) this.resizeCanvas();
+      if (!this.background || this.backgroundStage !== this.stage) this.buildBackground();
+      const ctx = this.ctx;
+      ctx.save();
+      if (this.shakeTimer > 0 && !this.paused) {
+        const k = this.shakeTimer / 0.1;
+        ctx.fillStyle = this.stage === 'deepsea' ? '#093066' : '#191246';
+        ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
+        ctx.translate(Math.cos(k * TAU * 2) * 4 * k, Math.sin(k * TAU * 2) * 4 * k);
+      }
+      ctx.drawImage(this.background, 0, 0, LOGIC_W, LOGIC_H);
+      this.drawScenery(ctx);
+
+      // 保留气泡、星光和选卡提示的动态效果。
+      if (this.stage === 'deepsea') {
+        ctx.fillStyle = 'rgba(165, 240, 255, 0.24)';
+        for (let i = 0; i < 16; i++) {
+          const bx = (i * 73 + Math.sin(this.time + i) * 18) % LOGIC_W;
+          const by = LOGIC_H - ((this.time * (22 + (i % 5) * 6) + i * 50) % LOGIC_H);
+          ctx.beginPath();
+          ctx.arc(bx, by, 3 + (i % 4), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // 闪烁星空
+        for (let i = 0; i < 48; i++) {
+          const sx = LOGIC_W - (i * 97 + this.time * (i % 3 ? 4 : 14)) % LOGIC_W;
+          const sy = (i * 53) % LOGIC_H;
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(this.time * 2 + i));
+          ctx.fillStyle = `rgba(255, 250, 220, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3 === 0) ? 2.2 : 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      if (this.guiding && !this.grid[2][1]) {
+        const pulse = 0.5 + 0.5 * Math.sin(this.time * 4.8);
+        const pt = this.cellCenter(2, 1);
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.fillStyle = `rgba(255,221,68,${0.1 + pulse * 0.17})`;
+        ctx.strokeStyle = '#ffe95a';
+        ctx.lineWidth = 3 + pulse * 2;
+        roundRectPath(ctx, -37, -40, 74, 80, 12);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff6ab';
+        spark(ctx, 0, -4 * pulse, 13 + 5 * pulse);
+        ctx.restore();
+      }
+      if (this.selectedCard && this.selectedCard !== 'shovel' && this.selectedCard !== 'pf') {
+        ctx.strokeStyle = 'rgba(255, 232, 102, 0.42)';
+        ctx.lineWidth = 2;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            if (this.selectedCard !== 'jalapeno' && this.grid[r][c]) continue;
+            roundRectPath(ctx, GRID_X + c * CELL_W + 2, GRID_Y + r * CELL_H + 2,
+              CELL_W - 4, CELL_H - 4, 8);
+            ctx.stroke();
           }
         }
       }
@@ -3081,10 +3445,19 @@
           ctx.font = 'bold 13px sans-serif';
           ctx.fillText('❄️ 冰块加速道 ≫', x + 10, y + 22);
         } else if (h.type === 'poisonCloud') {
+          if (!h.cells.length) return;
           const x = GRID_X + Math.max(0, h.c - 1) * CELL_W;
           const y = GRID_Y + Math.max(0, h.r - 1) * CELL_H;
           const cols = Math.min(COLS - 1, h.c + 1) - Math.max(0, h.c - 1) + 1;
           const rows = Math.min(ROWS - 1, h.r + 1) - Math.max(0, h.r - 1) + 1;
+          ctx.save();
+          if (h.cells.length < 9) {
+            ctx.beginPath();
+            for (const cell of h.cells) {
+              ctx.rect(GRID_X + cell.c * CELL_W, GRID_Y + cell.r * CELL_H, CELL_W, CELL_H);
+            }
+            ctx.clip();
+          }
           ctx.fillStyle = 'rgba(176, 40, 235, 0.34)';
           roundRectPath(ctx, x + 4, y + 4, cols * CELL_W - 8, rows * CELL_H - 8, 16);
           ctx.fill();
@@ -3102,7 +3475,8 @@
           }
           ctx.fillStyle = '#fff';
           ctx.font = 'bold 13px sans-serif';
-          ctx.fillText('🟣 3×3毒雾(-10/秒)', x + 12, y + 22);
+          if (h.cells.length === 9) ctx.fillText('🟣 3×3毒雾(-10/秒)', x + 12, y + 22);
+          ctx.restore();
         }
       });
 
@@ -3136,10 +3510,13 @@
       }
 
       // 6) 绘制 Boss 本体
-      if (this.boss) {
+      if (this.victory) {
+        this.drawVictoryBoss(ctx);
+      } else if (this.boss) {
         if (this.boss.id === 'deepsea') {
           drawDeepSeaBoss(ctx, this.boss.x, this.boss.y, 1.05, this.time, this.boss);
         } else {
+          this.boss.locking = this.hazards.some(h => h.type === 'spiralKill');
           drawSpaceBoss(ctx, this.boss.x, this.boss.y, 1.02, this.time, this.boss);
         }
       }
@@ -3197,18 +3574,57 @@
           ctx.strokeStyle = `rgba(255, 238, 88, ${a})`;
           ctx.lineWidth = 18 * a;
           ctx.stroke();
+        } else if (bm.type === 'shockwave') {
+          ctx.translate(bm.x1, bm.y1);
+          const r = 18 + 144 * (1 - a * a);
+          ctx.globalAlpha = Math.min(1, a * 2);
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU);
+          ctx.strokeStyle = '#ff4a13';
+          ctx.lineWidth = 22 * a;
+          ctx.stroke();
+          ctx.strokeStyle = '#ffe569';
+          ctx.lineWidth = 9 * a;
+          ctx.stroke();
+          ctx.fillStyle = '#ffb52b';
+          for (let j = 0; j < 24; j++) {
+            ctx.rotate(TAU / 24);
+            spark(ctx, r + 12, 0, (j % 3 + 2) * 4 * a);
+          }
         } else if (bm.type === 'megaLaser') {
           // 飞翼巴斯超级星际激光柱（红绿能量外晕 + 亮白核心）
           ctx.strokeStyle = `rgba(118, 255, 3, ${a * 0.88})`;
-          ctx.lineWidth = 36 * a;
+          const width = Math.min(1, 3 * a) * (1 + 0.06 * Math.sin(this.time * 55));
+          ctx.lineWidth = 62 * width;
           ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
           ctx.strokeStyle = `rgba(255, 45, 85, ${a * 0.85})`;
-          ctx.lineWidth = 20 * a;
+          ctx.lineWidth = 42 * width;
           ctx.stroke();
           ctx.strokeStyle = `rgba(255, 255, 255, ${a})`;
-          ctx.lineWidth = 8 * a;
+          ctx.lineWidth = 18 * width;
           ctx.stroke();
-        } else if (bm.type === 'purpleLaser' || bm.type === 'spiralBeam') {
+          glow(ctx, bm.x2, bm.y2, 64 * width, '#fff3ae');
+        } else if (bm.type === 'spiralBeam') {
+          const dx = bm.x2 - bm.x1, dy = bm.y2 - bm.y1;
+          const length = Math.hypot(dx, dy);
+          const steps = Math.ceil(length / 5);
+          ctx.translate(bm.x1, bm.y1);
+          ctx.rotate(Math.atan2(dy, dx));
+          ctx.globalAlpha = Math.min(1, a * 2.5);
+          // 法向投影成正弦，随时间转动，两股相位相差半圈。
+          for (let strand = 0; strand < 2; strand++) {
+            ctx.beginPath();
+            for (let j = 0; j <= steps; j++) {
+              const x = length * j / steps;
+              const amplitude = Math.min(14, x / 2, (length - x) / 2);
+              ctx.lineTo(x, amplitude * Math.sin(x * 0.071 - this.time * 26 + strand * Math.PI));
+            }
+            ctx.strokeStyle = strand ? '#a039fa' : '#267dff';
+            ctx.lineWidth = 12; ctx.stroke();
+            ctx.strokeStyle = strand ? '#f6c5ff' : '#9affff';
+            ctx.lineWidth = 4; ctx.stroke();
+          }
+          glow(ctx, length, 0, 39, '#f8e9ff');
+        } else if (bm.type === 'purpleLaser') {
           ctx.strokeStyle = `rgba(213, 0, 249, ${a * 0.92})`;
           ctx.lineWidth = 16 * a;
           ctx.beginPath(); ctx.moveTo(bm.x1, bm.y1); ctx.lineTo(bm.x2, bm.y2); ctx.stroke();
@@ -3237,7 +3653,7 @@
         const pulse = 1 + Math.sin(this.time * 7) * 0.08;
         ctx.scale(pulse, pulse);
         if (s.isPlantFood) {
-          // 用轻量半透明外环代替 shadowBlur，避免微信 X5 软渲染卡顿
+          // 用轻量半透明外环代替模糊阴影，避免微信 X5 软渲染卡顿
           ctx.fillStyle = 'rgba(105, 255, 148, 0.36)';
           ctx.beginPath();
           ctx.arc(0, 0, 27, 0, Math.PI * 2);
@@ -3272,9 +3688,25 @@
       });
 
       // 11) 粒子与飘字
-      this.particles.forEach(pt => {
+      if (this.victory) this.drawConfetti(ctx);
+      else this.particles.forEach(pt => {
         ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
         ctx.fillStyle = pt.color;
+        if (pt.shape === 'crystal') {
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(pt.life * 7 + pt.r);
+          ctx.beginPath();
+          ctx.moveTo(0, -pt.r * 2); ctx.lineTo(pt.r, 0);
+          ctx.lineTo(0, pt.r * 2); ctx.lineTo(-pt.r, 0);
+          ctx.fill();
+          ctx.fillStyle = '#19aaff';
+          ctx.beginPath();
+          ctx.moveTo(0, -pt.r * 2); ctx.lineTo(pt.r, 0); ctx.lineTo(0, pt.r * 2);
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
         ctx.fill();
@@ -3293,16 +3725,45 @@
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
       });
+      ctx.restore();
+    }
+
+    plantPosition(p) {
+      const pos = this.cellCenter(p.row, p.col);
+      pos.y += p.floatOffset + Math.sin(this.time * 4 + p.animPhase) * 2.5;
+      if (p.id === 'gatling') pos.y -= 8 * p.wingProgress;
+      return pos;
+    }
+
+    isThreatened(p) {
+      return this.hazards.some(h => {
+        if (h.type === 'submarine') return h.row === p.row && !h.hitCols.has(p.col);
+        if (h.type === 'tentacleLaser') {
+          return h.tentacles.some(t => t.alive && t.target.r === p.row && t.target.c === p.col);
+        }
+        if (h.type === 'probBomb' && h.bombColor === 'blue') return false;
+        if (h.type === 'fire3x3' || h.type === 'poisonCloud' ||
+            (h.type === 'probBomb' && (h.bombColor === 'red' || h.bombColor === 'purple'))) {
+          return Math.abs(h.r - p.row) <= 1 && Math.abs(h.c - p.col) <= 1;
+        }
+        return h.r === p.row && h.c === p.col;
+      });
     }
 
     drawPlant(ctx, p) {
-      const pos = this.cellCenter(p.row, p.col);
-      const bob = Math.sin(this.time * 4 + p.animPhase) * 2.5;
+      const pos = this.plantPosition(p);
       ctx.save();
-      ctx.translate(pos.x, pos.y + p.floatOffset + bob);
+      ctx.translate(pos.x, pos.y);
 
       // 失重光环提示
       if (p.antiGravTimer > 0) {
+        const danger = this.isThreatened(p);
+        if (danger) {
+          ctx.strokeStyle = '#ff583d';
+          ctx.lineWidth = 4;
+          roundRectPath(ctx, -40, -50, 80, 88, 10);
+          ctx.stroke();
+        }
         ctx.strokeStyle = '#40e0ff';
         ctx.lineWidth = 3;
         ctx.setLineDash([6, 4]);
@@ -3310,13 +3771,24 @@
         ctx.arc(0, 0, 34, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(0, 180, 255, 0.88)';
+        ctx.fillStyle = danger ? '#c62c20' : 'rgba(0, 180, 255, 0.88)';
         roundRectPath(ctx, -40, -50, 80, 20, 9);
         ctx.fill();
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 11px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('🎈 点我拉回!', 0, -36);
+        ctx.fillText(danger ? '⚠ 危险！拉回' : '点我拉回!', 4, -36);
+        ctx.fillStyle = '#11254d';
+        ctx.fillRect(-32, -32, 64, 5);
+        ctx.fillStyle = p.antiGravTimer < 2 ? '#ff7043' : '#93ffff';
+        ctx.fillRect(-31, -31, 62 * p.antiGravTimer / 7, 3);
+        const y = -40 + Math.sin(this.time * 9) * 3;
+        ctx.strokeStyle = '#fff58b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-33, y - 6); ctx.lineTo(-33, y + 5);
+        ctx.moveTo(-38, y); ctx.lineTo(-33, y + 5); ctx.lineTo(-28, y);
+        ctx.stroke();
       }
 
       // 能量豆底座光环
@@ -3342,7 +3814,7 @@
         });
       } else if (p.id === 'gatling') {
         // 巴斯光年（经典白绿紫宇航服，大招时帅气展开太空飞翼！）
-        this.drawBuzzLightyear(ctx, p.pfTimer > 0, p.pfTimer > 0, false);
+        this.drawBuzzLightyear(ctx, p);
       } else if (p.id === 'wallnut') {
         ctx.fillStyle = p.goldArmor > 0 ? '#ffd54f' : '#c68b59';
         ctx.beginPath(); ctx.ellipse(0, 0, 24, 28, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -3359,7 +3831,23 @@
         ctx.beginPath(); ctx.arc(3, -6, 3.2, 0, Math.PI * 2); ctx.fill();
       } else if (p.id === 'laser') {
         // 飞翼巴斯（常驻展开红白紫条纹太空飞翼 + 超级激光臂炮！）
-        this.drawBuzzLightyear(ctx, true, true, true);
+        this.drawBuzzLightyear(ctx, p);
+      }
+
+      if (p.moraleTimer > 0) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, p.moraleTimer * 3);
+        ctx.strokeStyle = '#ffbb24';
+        ctx.fillStyle = '#fff292';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 10, 36, 13, -0.2, 0, TAU);
+        ctx.stroke();
+        for (let i = 0; i < 4; i++) {
+          const u = this.time * 4 + i * TAU / 4;
+          spark(ctx, Math.cos(u) * 35, 10 + Math.sin(u) * 13 - Math.cos(u) * 7, 6);
+        }
+        ctx.restore();
       }
 
       // 血条（受伤时或坚果显示）
@@ -3377,13 +3865,19 @@
     /**
      * 精细卡通手绘：巴斯光年（经典白绿紫宇航服、透明圆头盔、太空飞翼、腕部激光臂）
      */
-    drawBuzzLightyear(ctx, wingsOpen, glowingJet, isWingMaster) {
+    drawBuzzLightyear(ctx, p) {
+      const isWingMaster = p.id === 'laser';
+      const wing = p.wingProgress * p.wingProgress * (3 - 2 * p.wingProgress);
       ctx.save();
       ctx.strokeStyle = '#182436';
       ctx.lineWidth = 2.2;
 
       // 1) 背后紫色喷气背包 + 可展开红白紫条纹太空飞翼
-      if (wingsOpen) {
+      if (wing > 0) {
+        ctx.save();
+        ctx.translate(-10, 0);
+        ctx.scale(0.25 + 0.75 * wing, wing);
+        ctx.translate(10, 0);
         const wingFlap = Math.sin(this.time * 8) * 2.5;
         // 上翼
         ctx.fillStyle = '#f4f8ff';
@@ -3423,7 +3917,10 @@
         ctx.beginPath(); ctx.arc(-32, 23 - wingFlap, 2.5, 0, Math.PI * 2); ctx.fill();
 
         // 离子喷气尾焰
-        if (glowingJet) {
+        ctx.restore();
+        if (wing > 0.2) {
+          ctx.save();
+          ctx.globalAlpha = wing;
           ctx.fillStyle = 'rgba(64, 224, 255, 0.85)';
           ctx.beginPath();
           ctx.moveTo(-18, 2);
@@ -3431,6 +3928,11 @@
           ctx.lineTo(-18, 12);
           ctx.closePath();
           ctx.fill();
+          ctx.fillStyle = '#f1ffff';
+          ctx.beginPath();
+          ctx.moveTo(-18, 5); ctx.lineTo(-29, 7); ctx.lineTo(-18, 10);
+          ctx.fill();
+          ctx.restore();
         }
       }
 
@@ -3508,6 +4010,8 @@
       ctx.stroke();
 
       // 5) 前伸右臂 + 经典红色腕部激光炮口
+      const tip = this.muzzle(p, { x: 0, y: 0 });
+      ctx.translate(tip.x - 26.5, tip.y - 2.5);
       ctx.strokeStyle = '#182436';
       ctx.lineWidth = 2;
       ctx.fillStyle = '#f5f9ff';
@@ -3528,6 +4032,28 @@
       ctx.beginPath();
       ctx.arc(26.5, 2.5, 2 + Math.sin(this.time * 16) * 0.8, 0, Math.PI * 2);
       ctx.fill();
+      ctx.translate(26.5, 2.5);
+      if (isWingMaster && p.pfTimer > 0) {
+        const u = 1 - p.pfTimer / 0.25;
+        glow(ctx, 0, 0, 12 + 19 * u, '#afff44');
+        ctx.rotate(u * TAU);
+        for (let i = 0; i < 3; i++) {
+          ctx.rotate(TAU / 3);
+          ctx.strokeStyle = i === 1 ? '#ff3969' : '#edffce';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(0, 0, 29 - u * 19, 0, 1.7); ctx.stroke();
+        }
+        ctx.fillStyle = '#fff';
+        spark(ctx, 0, 0, 7 + 12 * u);
+      } else if (p.muzzleFlash > 0) {
+        ctx.globalAlpha = p.muzzleFlash / 0.07;
+        glow(ctx, 0, 0, 17, '#aaff41');
+        ctx.fillStyle = '#fff';
+        spark(ctx, 2, 0, 12);
+        ctx.fillStyle = '#fcff97';
+        spark(ctx, 11, -8, 4);
+        spark(ctx, 9, 8, 3);
+      }
 
       ctx.restore();
     }
@@ -3608,6 +4134,30 @@
           ctx.font = 'bold 16px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(`🔥 3×3火爆炸 ${h.timer.toFixed(1)}s`, x + CELL_W * 1.5, y + CELL_H * 1.5);
+          if (!h.origin) {
+            const tip = this.cannonTip();
+            const u = (h.maxTimer - h.timer) / (h.maxTimer - FIRE_FLIGHT);
+            glow(ctx, tip.x, tip.y, 20 + 23 * u + 4 * Math.sin(this.time * 20), '#ff2518');
+            ctx.fillStyle = '#fff3a4';
+            spark(ctx, tip.x, tip.y, 7 + u * 11);
+          } else {
+            const target = this.cellCenter(h.r, h.c);
+            const progress = 1 - h.timer / FIRE_FLIGHT;
+            // 逐段回采同一条抛物线，尾焰长度与帧率无关。
+            for (let i = 12; i >= 0; i--) {
+              const u = progress - i * 0.016;
+              if (u < 0) continue;
+              const px = h.origin.x + (target.x - h.origin.x) * u;
+              const py = h.origin.y + (target.y - h.origin.y) * u - 540 * u * (1 - u);
+              ctx.fillStyle = i < 5 ? '#ff8e15' : 'rgba(255,54,13,0.76)';
+              ctx.beginPath(); ctx.arc(px, py, 23 - i * 1.6, 0, TAU); ctx.fill();
+              if (i === 0) {
+                glow(ctx, px, py, 42, '#ffeb55');
+                ctx.fillStyle = '#fffbe2';
+                spark(ctx, px, py, 16);
+              }
+            }
+          }
         } else if (h.type === 'tentacleLaser') {
           const ratio = 1 - h.timer / h.maxTimer;
           h.tentacles.forEach(t => {
@@ -3650,6 +4200,11 @@
             ctx.arc(0, -56, 15 + Math.sin(this.time * 14) * 2, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = '#572c60';
+            ctx.beginPath(); ctx.arc(0, -56, 23, 0, TAU); ctx.stroke();
+            ctx.strokeStyle = h.timer < 1 ? '#ff4c36' : '#fff363';
+            ctx.beginPath(); ctx.arc(0, -56, 23, -Math.PI / 2, TAU * (1 - ratio) - Math.PI / 2); ctx.stroke();
             ctx.fillStyle = '#fff';
             ctx.font = 'bold 11px sans-serif';
             ctx.textAlign = 'center';
@@ -3761,6 +4316,12 @@
           ctx.restore();
         } else if (h.type === 'spiralKill') {
           const pos = this.cellCenter(h.r, h.c);
+          const ex = this.boss.x + (this.boss.hitFlash > 0 ? Math.sin(this.time * 60) * 3 : 0);
+          const ey = this.boss.y + Math.sin(this.time * 2.6) * 8 - 70 * 1.02;
+          glow(ctx, ex, ey, 16, '#ff3131');
+          ctx.strokeStyle = '#ff3b43';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(pos.x, pos.y); ctx.stroke();
           ctx.strokeStyle = '#e040fb';
           ctx.lineWidth = 3.5;
           ctx.fillStyle = 'rgba(180, 60, 255, 0.28)';
@@ -3816,6 +4377,12 @@
     /* =========================================================
        8. 触屏与鼠标交互（点击收集、打断触手、拉回失重植物、种植物）
        ========================================================= */
+    cancelSelection() {
+      if (!this.selectedCard || this.paused || !this.running) return;
+      this.selectedCard = null;
+      this.updateCardUI();
+    }
+
     bindInputs() {
       const handlePoint = (clientX, clientY) => {
         sfx.unlock();
@@ -3824,49 +4391,94 @@
         const x = (clientX - rect.left) * (LOGIC_W / rect.width);
         const y = (clientY - rect.top) * (LOGIC_H / rect.height);
 
-        // 1) 优先点击收集阳光/能量豆
-        for (const s of this.suns) {
-          if (!s.collecting && Math.hypot(x - s.x, y - s.y) < 38) {
-            s.collecting = true;
-            return;
-          }
-        }
+        const radius = Math.max(38, 24 * LOGIC_W / rect.width, 24 * LOGIC_H / rect.height);
 
-        // 2) 优先点击打断深海之影触手顶端的橙色圆球
+        // 先反制，再拾取，最后使用当前选卡。热区重叠时优先最近的目标。
+        let orb = null;
+        let volley = null;
+        let nearest = radius;
         for (const h of this.hazards) {
-          if (h.type === 'tentacleLaser') {
-            for (const t of h.tentacles) {
-              if (t.alive && Math.hypot(x - t.x, y - (t.y - 56)) < 38) {
-                t.alive = false;
-                this.stats.skillsDodged++;
-                sfx.pullBack();
-                this.spawnParticles(t.x, t.y - 56, '#ff9800', 18, 160);
-                this.addFloatText(t.x, t.y - 68, '👍 打断触手!', '#69ff94', 18);
-                return;
-              }
+          if (h.type !== 'tentacleLaser') continue;
+          for (const t of h.tentacles) {
+            const distance = Math.hypot(x - t.x, y - (t.y - 56));
+            if (t.alive && distance <= nearest) {
+              nearest = distance;
+              orb = t;
+              volley = h;
             }
           }
         }
-
-        // 3) 检查网格点击
-        const c = Math.floor((x - GRID_X) / CELL_W);
-        const r = Math.floor((y - GRID_Y) / CELL_H);
-        if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
-        const existing = this.grid[r][c];
-
-        // 3a) 点击失重中的植物立即拉回地面！（不消耗卡片）
-        if (existing && existing.antiGravTimer > 0 && this.selectedCard !== 'shovel') {
-          existing.antiGravTimer = 0;
-          existing.floatOffset = 0;
+        if (orb) {
+          orb.alive = false;
           this.stats.skillsDodged++;
           sfx.pullBack();
-          const pos = this.cellCenter(r, c);
-          this.spawnParticles(pos.x, pos.y, '#69ff94', 16, 130);
-          this.addFloatText(pos.x, pos.y - 24, '👇 拉回地面啦!', '#69ff94', 17);
+          this.spawnParticles(orb.x, orb.y - 56, '#ff9800', 18, 160);
+          this.addFloatText(orb.x, orb.y - 68, '👍 打断触手!', '#69ff94', 18);
+          if (volley.tentacles.some(t => t.alive)) {
+            this.showBanner();
+          } else {
+            this.hazards.splice(this.hazards.indexOf(volley), 1);
+            this.spawnSun(orb.x, orb.y - 56, 50);
+            this.suns[this.suns.length - 1].collecting = true;
+            this.addFloatText(420, 225, '🌟 完美打断 +50 阳光！', '#ffed62', 26);
+            this.showBanner('🎉 四根触手全打断啦！', 2);
+          }
           return;
         }
 
-        // 3b) 铲子
+        let floating = null;
+        nearest = Infinity;
+        for (const row of this.grid) {
+          for (const p of row) {
+            if (!p || p.antiGravTimer <= 0) continue;
+            const pos = this.plantPosition(p);
+            const dx = x - pos.x, dy = y - pos.y;
+            const distance = Math.hypot(dx, dy);
+            if (Math.abs(dx) <= 40 && dy >= -50 && dy <= 38 && distance < nearest) {
+              nearest = distance;
+              floating = p;
+            }
+          }
+        }
+        if (floating) {
+          floating.antiGravTimer = 0;
+          floating.floatOffset = 0;
+          floating.moraleTimer = 3;
+          this.stats.skillsDodged++;
+          sfx.pullBack();
+          const pos = this.cellCenter(floating.row, floating.col);
+          this.spawnParticles(pos.x, pos.y, '#69ff94', 16, 130);
+          this.addFloatText(pos.x, pos.y - 24, '⚡ 拉回加速！', '#ffe066', 18);
+          if (this.selectedCard === 'pf') this.activatePlantFood(floating);
+          return;
+        }
+
+        let drop = null;
+        nearest = radius;
+        for (const s of this.suns) {
+          if (s.collecting) continue;
+          const distance = Math.hypot(x - s.x, y - s.y);
+          if (distance <= nearest) {
+            nearest = distance;
+            drop = s;
+          }
+        }
+        if (drop) {
+          drop.collecting = true;
+          return;
+        }
+
+        const c = Math.floor((x - GRID_X) / CELL_W);
+        const r = Math.floor((y - GRID_Y) / CELL_H);
+        if (r < 0 || r >= ROWS || c < 0 || c >= COLS) {
+          this.cancelSelection();
+          return;
+        }
+        const existing = this.grid[r][c];
+        // 浮空植物只在实际绘制位置响应拉回与喂豆，避免点到脚下的空位也消耗道具。
+        if (existing && existing.antiGravTimer > 0 && this.selectedCard !== 'jalapeno') return;
+
+        // 铲子
         if (this.selectedCard === 'shovel') {
           if (existing) {
             this.grid[r][c] = null;
@@ -3879,9 +4491,11 @@
           return;
         }
 
-        // 3c) 能量豆大招
+        // 能量豆大招
         if (this.selectedCard === 'pf') {
-          if (existing) {
+          if (existing && existing.pfTimer > 0) {
+            this.showBanner('⚡ 巴斯正在放大招，能量豆留给其他植物吧！', 1.8);
+          } else if (existing) {
             this.activatePlantFood(existing);
           } else {
             this.showBanner('⚡ 请点一株已经种下的植物释放大招！', 1.8);
@@ -3889,19 +4503,31 @@
           return;
         }
 
-        // 3d) 种植植物
+        // 种植植物
         if (this.selectedCard) {
           this.placePlant(r, c, this.selectedCard, false);
         }
       };
 
-      // 同时兼容微信 X5/iOS touchstart 与桌面 mousedown（去抖防双触发）
+      // 画布外的留白也可以取消选择。
+      this.canvas.parentElement.addEventListener('click', e => {
+        if (e.target === this.canvas.parentElement) this.cancelSelection();
+      });
+      if (window.PointerEvent) {
+        this.canvas.addEventListener('pointerdown', e => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          handlePoint(e.clientX, e.clientY);
+        });
+        return;
+      }
+      // 旧版 WebView 只处理新落下的手指，并过滤兼容鼠标事件。
       let lastTouchTs = 0;
       this.canvas.addEventListener('touchstart', (e) => {
-        if (!e.touches || e.touches.length === 0) return;
+        if (!e.changedTouches || e.changedTouches.length === 0) return;
         e.preventDefault();
         lastTouchTs = Date.now();
-        const t = e.touches[0];
+        const t = e.changedTouches[0];
         handlePoint(t.clientX, t.clientY);
       }, { passive: false });
 
@@ -3913,7 +4539,8 @@
     }
 
     renderCardStrip() {
-      const strip = document.getElementById('cardStrip');
+      const strip = this.ui.cardStrip;
+      this.cards = [];
       strip.innerHTML = '';
       PLANT_DEFS.forEach(p => {
         const btn = document.createElement('button');
@@ -3928,58 +4555,152 @@
         `;
         btn.addEventListener('click', () => {
           sfx.unlock();
-          if (this.sun < p.cost || this.cardCooldowns[p.id] > 0) return;
+          if (!this.running || this.paused || this.sun < p.cost || this.cardCooldowns[p.id] > 0) return;
           this.selectedCard = (this.selectedCard === p.id) ? null : p.id;
           this.updateCardUI();
         });
         strip.appendChild(btn);
+        this.cards.push({ btn, def: p, mask: btn.querySelector('.card-cd-mask') });
       });
     }
 
     updateCardUI() {
-      document.getElementById('sunCount').textContent = Math.floor(this.sun);
-      document.getElementById('pfCount').textContent = this.plantFood;
-      const pfBtn = document.getElementById('pfBtn');
+      const sun = String(Math.floor(this.sun)), count = String(this.plantFood);
+      if (this.ui.sunCount.textContent !== sun) this.ui.sunCount.textContent = sun;
+      if (this.ui.pfCount.textContent !== count) this.ui.pfCount.textContent = count;
+      const pfBtn = this.ui.pfBtn;
       pfBtn.classList.toggle('selected', this.selectedCard === 'pf');
       pfBtn.classList.toggle('empty', this.plantFood <= 0);
-      document.getElementById('shovelBtn').classList.toggle('selected', this.selectedCard === 'shovel');
+      this.ui.shovelBtn.classList.toggle('selected', this.selectedCard === 'shovel');
 
-      document.querySelectorAll('.plant-card').forEach(btn => {
-        const id = btn.dataset.plant;
-        const def = PLANT_DEFS.find(p => p.id === id);
+      this.cards.forEach(({ btn, def, mask }) => {
+        const id = def.id;
         const cd = this.cardCooldowns[id] || 0;
+        btn.classList.toggle('guide', this.guiding && id === 'gatling');
         btn.classList.toggle('selected', this.selectedCard === id);
         btn.classList.toggle('cant-afford', this.sun < def.cost || cd > 0);
-        const mask = btn.querySelector('.card-cd-mask');
-        mask.style.height = cd > 0 ? `${Math.round((cd / def.cd) * 100)}%` : '0%';
+        const height = cd > 0 ? `${Math.ceil((cd / def.cd) * 100)}%` : '0%';
+        if (mask.style.height !== height) mask.style.height = height;
       });
     }
 
     updateHud() {
       if (!this.boss) return;
-      document.getElementById('hudBossName').textContent =
-        `${this.boss.id === 'deepsea' ? '🌊' : '🚀'} ${this.boss.name}`;
-      document.getElementById('hudBossHp').textContent =
-        `${Math.ceil(this.boss.hp).toLocaleString()} / ${this.boss.maxHp.toLocaleString()}`;
-      document.getElementById('hudHpFill').style.width =
-        `${Math.max(0, (this.boss.hp / this.boss.maxHp) * 100)}%`;
+      this.hudSyncAccum = 0;
+      this.hudDirty = false;
+      if (this.lastHudHp !== this.boss.hp) {
+        this.lastHudHp = this.boss.hp;
+        this.ui.hudBossHp.textContent =
+          `${Math.ceil(this.boss.hp).toLocaleString()} / ${this.boss.maxHp.toLocaleString()}`;
+        this.ui.hudHpFill.style.width = `${this.boss.hp / this.boss.maxHp * 100}%`;
+      }
 
-      const sRow = document.getElementById('hudShieldRow');
-      if (this.boss.id === 'deepsea' && this.boss.shieldHp > 0) {
+      const sRow = this.ui.hudShieldRow;
+      const showShield = this.boss.id === 'deepsea' && this.boss.shieldHp > 0;
+      if (showShield !== sRow.classList.contains('visible')) this.resizePending = true;
+      if (showShield) {
         sRow.classList.add('visible');
-        document.getElementById('hudShieldFill').style.width =
-          `${Math.max(0, (this.boss.shieldHp / this.boss.shieldMaxHp) * 100)}%`;
+        if (this.lastShieldHp !== this.boss.shieldHp) {
+          this.lastShieldHp = this.boss.shieldHp;
+          this.ui.hudShieldFill.style.width = `${this.boss.shieldHp / this.boss.shieldMaxHp * 100}%`;
+        }
         const left = Math.max(0, 5 - this.boss.shieldNoHitTimer).toFixed(1);
-        document.getElementById('hudShieldText').textContent =
-          `${Math.ceil(this.boss.shieldHp)} (回血${left}s)`;
+        const label = `${Math.ceil(this.boss.shieldHp)} (回血${left}s)`;
+        if (this.ui.hudShieldText.textContent !== label) this.ui.hudShieldText.textContent = label;
       } else {
         sRow.classList.remove('visible');
       }
     }
 
+    startVictory() {
+      // 仅截取一次透明 Boss 图层，解体时分块旋转，不重复绘制整台 Boss。
+      const layer = document.createElement('canvas');
+      const side = Math.max(200, Math.ceil(this.canvas.width / LOGIC_W * 80) * 5);
+      layer.width = layer.height = side;
+      const ctx = layer.getContext('2d');
+      ctx.scale(side / 400, side / 400);
+      if (this.stage === 'deepsea') drawDeepSeaBoss(ctx, 200, 200, 1.05, this.time, this.boss);
+      else drawSpaceBoss(ctx, 200, 200, 1.02, this.time, this.boss);
+      this.victory = { layer, start: performance.now(), elapsed: 0 };
+      this.hazards.length = 0;
+      this.bullets.length = 0;
+      this.particles.length = 0;
+      this.floatTexts.length = 0;
+      this.ui.battleBanner.classList.remove('show');
+      this.selectedCard = null;
+      const colors = ['#ff597e', '#ffe34f', '#70ff9b', '#67eeff', '#cf91ff', '#fff5c6'];
+      // 共 144 条彩带 + 3 组各 24 颗礼花，共用原有粒子预算。
+      for (let i = 0; i < 216; i++) {
+        this.particles.push({
+          color: colors[i % colors.length],
+          x: Math.random() * LOGIC_W, y: Math.random() * 600,
+          speed: 230 + Math.random() * 185, angle: Math.random() * TAU
+        });
+      }
+    }
+
+    drawVictoryBoss(ctx) {
+      const v = this.victory, t = v.elapsed / 1000;
+      const u = Math.max(0, (t - 0.27) / 0.83);
+      const tile = v.layer.width / 5;
+      ctx.save();
+      ctx.translate(this.boss.x + 6 * Math.sin(94 * t), this.boss.y + 5 * Math.cos(65 * t));
+      if (!u) {
+        ctx.drawImage(v.layer, -200, -200, 400, 400);
+        ctx.globalAlpha = 0.55 + 0.4 * Math.cos(t * 52);
+        glow(ctx, 0, 0, 110 + 320 * t, '#fffad2');
+      } else {
+        ctx.globalAlpha = Math.max(0, 1 - u * 1.4);
+        glow(ctx, 0, 0, 190 + 100 * u, '#fff1a0');
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = '#fff';
+        ctx.beginPath(); ctx.arc(0, 0, 60 + 280 * u, 0, TAU); ctx.stroke();
+        for (let j = 0; j < 25; j++) {
+          const col = j % 5, row = Math.floor(j / 5);
+          ctx.save();
+          ctx.translate((col - 2) * (80 + 130 * u) + Math.sin(j * 4) * 90 * u,
+            (row - 2) * (80 + 90 * u) - 190 * u + 500 * u * u);
+          ctx.rotate(u * (j % 2 ? 5 : -6));
+          const w = 80 * (1 - u);
+          ctx.drawImage(v.layer, col * tile, row * tile, tile, tile, -w / 2, -w / 2, w, w);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    drawConfetti(ctx) {
+      const t = this.victory.elapsed / 1000;
+      this.particles.forEach((pt, i) => {
+        ctx.save();
+        ctx.fillStyle = pt.color;
+        if (i < 144) {
+          ctx.translate(pt.x + Math.sin(pt.angle + t * 5) * 28, (pt.y + pt.speed * t) % 600 - 50);
+          ctx.rotate(pt.angle + t * 6);
+          ctx.fillRect(-3, -8, 6, 16 * Math.cos(t * 8 + pt.angle));
+        } else {
+          const group = Math.floor((i - 144) / 24);
+          const age = t - group * 0.19 - 0.12;
+          if (age > 0 && age < 0.66) {
+            const a = i * TAU / 24;
+            const r = pt.speed * age * (1 - age * 0.6);
+            ctx.translate(180 + group * 315 + Math.cos(a) * r,
+              174 + group % 2 * 64 + Math.sin(a) * r + age * age * 135);
+            ctx.globalAlpha = 1 - age / 0.66;
+            spark(ctx, 0, 0, 12);
+          }
+        }
+        ctx.restore();
+      });
+    }
+
     finishGame(win) {
+      if (this.over) return;
       this.over = true;
+      this.updateHud();
       this.running = false;
+      this.stopGuide();
+      document.getElementById('honorBadge').hidden = !win;
       const modal = document.getElementById('resultModal');
       const otherStage = this.stage === 'deepsea' ? 'space' : 'deepsea';
       const otherName = otherStage === 'deepsea' ? '🌊 挑战深海之影' : '🚀 挑战太空飞行者';
@@ -3989,6 +4710,7 @@
       if (win) {
         this.cleared[this.stage] = true;
         document.getElementById(this.stage === 'deepsea' ? 'clearDeepSea' : 'clearSpace').textContent = '🏆 已通关！真棒！';
+        this.startVictory();
         sfx.win();
         document.getElementById('resultHeadTitle').textContent = '🎉 胜利大庆祝！';
         document.getElementById('resultEmoji').textContent = '🏆✨';
@@ -4008,7 +4730,7 @@
         <span class="stat-chip">🧟 消灭僵尸 ${this.stats.zombiesKilled}</span>
         <span class="stat-chip">🌟 精彩反制 ${this.stats.skillsDodged} 次</span>
       `;
-      modal.classList.add('open');
+      if (!win) modal.classList.add('open');
     }
 
     renderPreviewsOnce() {
@@ -4021,13 +4743,34 @@
     }
 
     loop(ts) {
-      const dt = Math.min(0.05, Math.max(0, (ts - (this.lastTs || ts)) / 1000));
-      this.lastTs = ts;
-      if (this.running && !document.hidden) {
-        this.update(dt);
-        this.render();
-      }
       requestAnimationFrame(this.loop);
+      // 胜局已锁定，只推进视觉效果；切关或返回选关时直接丢弃本次庆典。
+      if (this.victory && !document.hidden) {
+        const v = this.victory;
+        const elapsed = Math.max(0, ts - v.start);
+        const dt = (elapsed - v.elapsed) / 1000;
+        v.elapsed = elapsed;
+        this.shakeTimer = Math.max(0, this.shakeTimer - dt);
+        for (const beam of this.beams) beam.life -= dt;
+        this.beams = this.beams.filter(beam => beam.life > 0);
+        this.render();
+        if (elapsed >= VICTORY_MS) {
+          this.victory = null;
+          this.particles.length = 0;
+          document.getElementById('resultModal').classList.add('open');
+        }
+        return;
+      }
+      if (!this.running || this.paused || document.hidden) return;
+      // 低于 20 FPS 时分步追赶，避免截掉持续大招的有效时间。每帧最多追赶 250ms。
+      let remaining = Math.min(0.25, Math.max(0, (ts - this.lastTs) / 1000));
+      this.lastTs = Math.max(ts, this.lastTs);
+      while (remaining > 1e-9 && !this.over) {
+        const dt = Math.min(0.05, remaining);
+        this.update(dt);
+        remaining -= dt;
+      }
+      this.render();
     }
   }
 
@@ -4035,22 +4778,69 @@
      9. UI 事件绑定与调试验收钩子
      ========================================================= */
   const game = new BossGameEngine();
+  const pauseModal = document.getElementById('pauseModal');
+  const codexModal = document.getElementById('codexModal');
+
+  function queueResize() {
+    game.resizePending = true; // 暂停时不清空画布，继续后的首帧再调整
+  }
+  function syncViewport() {
+    syncViewportHeight();
+    queueResize();
+  }
+  window.addEventListener('resize', syncViewport);
+  window.addEventListener('orientationchange', () => {
+    syncViewport();
+    setTimeout(syncViewport, 120);
+    setTimeout(syncViewport, 360);
+  });
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(queueResize);
+    observer.observe(game.canvas.parentElement);
+  }
+
+  function pauseBattle() {
+    if (!game.running || game.over) return;
+    game.paused = true;
+    game.resetShake();
+    pauseModal.classList.add('open');
+  }
+
+  function syncPauseState() {
+    game.lastTs = performance.now();
+    if (!game.running) return;
+    game.paused = document.hidden || pauseModal.classList.contains('open') ||
+      codexModal.classList.contains('open');
+    if (game.paused) game.resetShake();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseBattle();
+    else syncPauseState();
+  });
+  window.addEventListener('pagehide', pauseBattle);
+  window.addEventListener('pageshow', () => {
+    syncViewport();
+    syncPauseState();
+  });
 
   function enterStage(stageId) {
     sfx.unlock();
     document.getElementById('menuScreen').style.display = 'none';
     document.getElementById('gameScreen').classList.add('active');
     document.getElementById('resultModal').classList.remove('open');
-    document.getElementById('pauseModal').classList.remove('open');
+    pauseModal.classList.remove('open');
+    codexModal.classList.remove('open');
     game.initStage(stageId);
   }
 
   function backToMenu() {
+    game.victory = null;
     game.running = false;
     game.paused = false;
     document.getElementById('gameScreen').classList.remove('active');
     document.getElementById('menuScreen').style.display = 'flex';
-    document.getElementById('pauseModal').classList.remove('open');
+    pauseModal.classList.remove('open');
     document.getElementById('resultModal').classList.remove('open');
   }
 
@@ -4066,16 +4856,15 @@
   }
 
   function openCodex(defaultTab) {
-    if (game.running) game.paused = true;
+    if (game.victory) return;
     renderCodex(defaultTab || game.stage || 'deepsea');
-    document.getElementById('codexModal').classList.add('open');
+    codexModal.classList.add('open');
+    syncPauseState();
   }
 
   function closeCodex() {
-    document.getElementById('codexModal').classList.remove('open');
-    if (game.running && !document.getElementById('pauseModal').classList.contains('open')) {
-      game.paused = false;
-    }
+    codexModal.classList.remove('open');
+    syncPauseState();
   }
 
   function toggleMute() {
@@ -4088,6 +4877,7 @@
   // 封面与按钮绑定
   document.getElementById('closeRotateBtn').addEventListener('click', () => {
     document.getElementById('rotateBanner').classList.remove('active');
+    queueResize();
   });
   document.querySelectorAll('.diff-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -4108,13 +4898,11 @@
   document.getElementById('hudMuteBtn').addEventListener('click', toggleMute);
 
   document.getElementById('backMenuBtn').addEventListener('click', backToMenu);
-  document.getElementById('pauseBtn').addEventListener('click', () => {
-    game.paused = true;
-    document.getElementById('pauseModal').classList.add('open');
-  });
+  document.getElementById('pauseBtn').addEventListener('click', pauseBattle);
   document.getElementById('resumeBtn').addEventListener('click', () => {
-    document.getElementById('pauseModal').classList.remove('open');
-    game.paused = false;
+    sfx.unlock();
+    pauseModal.classList.remove('open');
+    syncPauseState();
   });
   document.getElementById('restartBtn').addEventListener('click', () => enterStage(game.stage));
   document.getElementById('pauseToMenuBtn').addEventListener('click', backToMenu);
@@ -4125,13 +4913,15 @@
     enterStage(e.currentTarget.dataset.next || 'space');
   });
 
-  document.getElementById('pfBtn').addEventListener('click', () => {
+  game.ui.pfBtn.addEventListener('click', () => {
+    if (!game.running || game.paused) return;
     sfx.unlock();
     if (game.plantFood <= 0) return;
     game.selectedCard = (game.selectedCard === 'pf') ? null : 'pf';
     game.updateCardUI();
   });
-  document.getElementById('shovelBtn').addEventListener('click', () => {
+  game.ui.shovelBtn.addEventListener('click', () => {
+    if (!game.running || game.paused) return;
     sfx.unlock();
     game.selectedCard = (game.selectedCard === 'shovel') ? null : 'shovel';
     game.updateCardUI();
@@ -4143,6 +4933,11 @@
       stage: game.stage,
       difficulty: game.difficulty,
       running: game.running,
+      paused: game.paused,
+      time: game.time,
+      selectedCard: game.selectedCard,
+      stats: Object.assign({}, game.stats),
+      particleCount: game.particles.length,
       over: game.over,
       sun: game.sun,
       plantFood: game.plantFood,
